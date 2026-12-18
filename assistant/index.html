@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household errands, run by an assistant</title>
+<meta name="description" content="Five MCP servers that let an AI assistant handle an Israeli household: the bank, the supermarket, Clalit, the kids' homework and the sailing club.">
+<meta property="og:title" content="Household errands, run by an assistant">
+<meta property="og:description" content="Five MCP servers for an Israeli household, each shown as one errand done.">
+<meta property="og:url" content="https://nudlers.com/assistant/">
+<meta name="theme-color" content="#f8f7f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23dcddf3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2316181a' stroke-width='1.6'/%3E%3Cpath d='M16 4v24M4 16h24' stroke='%2316181a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="ring" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2.2" height="7" fill="#f5f4f6" fill-opacity=".55"/>
+    </pattern>
+  </defs>
+
+  <symbol id="g-nudlers" viewBox="0 0 480 360">
+    <g fill="none" stroke="currentColor">
+      <line x1="44" y1="292" x2="444" y2="292" stroke-opacity=".55"/>
+      <line x1="44" y1="124" x2="444" y2="124" stroke-opacity=".35" stroke-dasharray="2 6"/>
+      <path d="M52 212H403V124H429" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="403" cy="124" r="18" stroke-width="2"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="52" cy="212" r="4.5"/><circle cx="77" cy="212" r="4.5"/><circle cx="102" cy="212" r="4.5"/><circle cx="127" cy="212" r="4.5"/><circle cx="152" cy="212" r="4.5"/><circle cx="177" cy="212" r="4.5"/><circle cx="203" cy="212" r="4.5"/><circle cx="228" cy="212" r="4.5"/><circle cx="253" cy="212" r="4.5"/><circle cx="278" cy="212" r="4.5"/><circle cx="303" cy="212" r="4.5"/><circle cx="328" cy="212" r="4.5"/><circle cx="353" cy="212" r="4.5"/><circle cx="378" cy="212" r="4.5"/>
+      <circle cx="403" cy="124" r="5.5"/><circle cx="429" cy="124" r="4.5"/>
+      <g style="opacity: var(--labels, 1)">
+        <text x="52" y="246" font-size="17">₪19.90 a month for 14 months</text>
+        <text x="380" y="92" font-size="17" text-anchor="end">₪23.90</text>
+        <g font-size="15"><text x="52" y="320">Sep</text><text x="403" y="320" text-anchor="middle">Nov</text></g>
+      </g>
+      <g fill-opacity=".55"><rect x="52" y="289" width="1" height="7"/><rect x="403" y="289" width="1" height="7"/></g>
+    </g>
+  </symbol>
+
+  <symbol id="g-grocery" viewBox="0 0 480 360">
+    <g fill="currentColor" font-size="17" style="opacity: var(--labels, 1)">
+      <text x="40" y="62" font-weight="600">Rami Levy</text>
+      <text x="40" y="106">Hazi Hinam</text>
+      <text x="40" y="150">Carrefour</text>
+      <text x="40" y="194">Shufersal</text>
+      <text x="40" y="238">Tiv Taam</text>
+      <text x="40" y="282">Wolt Market</text>
+    </g>
+    <line x1="168" y1="34" x2="168" y2="298" stroke="currentColor" stroke-opacity=".55"/>
+    <rect x="168" y="44" width="222" height="24" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="168.75" y="88.75" width="232" height="22.5"/>
+      <rect x="168.75" y="132.75" width="236" height="22.5"/>
+      <rect x="168.75" y="176.75" width="242" height="22.5"/>
+      <rect x="168.75" y="220.75" width="252" height="22.5"/>
+      <rect x="168.75" y="264.75" width="264" height="22.5"/>
+    </g>
+    <g fill="currentColor" font-size="15" style="opacity: var(--labels, 1)">
+      <text x="398" y="62" font-weight="600">₪412</text>
+      <text x="409" y="106">₪431</text>
+      <text x="413" y="150">₪438</text>
+      <text x="419" y="194">₪449</text>
+      <text x="429" y="238">₪468</text>
+      <text x="441" y="282">₪489</text>
+      <text x="168" y="336">Same 38-item basket, delivery included</text>
+    </g>
+  </symbol>
+
+  <symbol id="g-yacht" viewBox="0 0 480 360">
+    <g fill="currentColor" font-size="15" text-anchor="middle" style="opacity: var(--labels, 1)">
+      <text x="95" y="46">Sun</text><text x="151" y="46">Mon</text><text x="207" y="46">Tue</text><text x="263" y="46">Wed</text><text x="319" y="46">Thu</text><text x="375" y="46">Fri</text><text x="431" y="46" font-weight="600">Sat</text>
+    </g>
+    <g fill="currentColor" font-size="15" text-anchor="end" style="opacity: var(--labels, 1)">
+      <text x="58" y="68">07</text><text x="58" y="104">08</text><text x="58" y="140">09</text><text x="58" y="176">10</text><text x="58" y="212">11</text><text x="58" y="248">12</text><text x="58" y="284">13</text>
+    </g>
+    <g stroke="currentColor" stroke-opacity=".3">
+      <line x1="70" y1="64" x2="456" y2="64"/><line x1="70" y1="100" x2="456" y2="100"/><line x1="70" y1="136" x2="456" y2="136"/><line x1="70" y1="172" x2="456" y2="172"/><line x1="70" y1="208" x2="456" y2="208"/><line x1="70" y1="244" x2="456" y2="244"/><line x1="70" y1="280" x2="456" y2="280"/><line x1="70" y1="316" x2="456" y2="316"/>
+    </g>
+    <g fill="url(#hatch)">
+      <rect x="70" y="64" width="50" height="72"/>
+      <rect x="182" y="172" width="50" height="108"/>
+      <rect x="294" y="100" width="50" height="72"/>
+      <rect x="350" y="100" width="50" height="108"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4">
+      <rect x="126.75" y="136.75" width="48.5" height="106.5"/>
+      <rect x="238.75" y="64.75" width="48.5" height="106.5"/>
+      <rect x="432.75" y="136.75" width="22.5" height="142.5"/>
+    </g>
+    <rect x="406" y="100" width="24" height="144" fill="currentColor"/>
+    <g fill="currentColor" font-size="15" style="opacity: var(--labels, 1)">
+      <text x="456" y="344" text-anchor="end">Booked: Sat 08:00–12:00</text>
+      <text x="70" y="344">Taken</text><rect x="116" y="333" width="16" height="11" fill="url(#hatch)"/>
+      <text x="150" y="344">Open</text>
+      <rect x="190.75" y="333.75" width="16" height="10" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+    </g>
+  </symbol>
+
+  <symbol id="g-clalit" viewBox="0 0 480 360">
+    <g fill="currentColor" font-size="17" style="opacity: var(--labels, 1)">
+      <text x="40" y="70">Hemoglobin</text>
+      <text x="40" y="114">Ferritin</text>
+      <text x="40" y="158" font-weight="600">Vitamin D</text>
+      <text x="40" y="202">Vitamin B12</text>
+      <text x="40" y="246">TSH</text>
+      <text x="40" y="290">Glucose</text>
+    </g>
+    <g stroke="currentColor" stroke-opacity=".5">
+      <line x1="200" y1="65" x2="440" y2="65"/><line x1="200" y1="109" x2="440" y2="109"/><line x1="200" y1="153" x2="440" y2="153"/><line x1="200" y1="197" x2="440" y2="197"/><line x1="200" y1="241" x2="440" y2="241"/><line x1="200" y1="285" x2="440" y2="285"/>
+    </g>
+    <g fill="currentColor" fill-opacity=".24">
+      <rect x="272" y="56" width="96" height="18"/><rect x="272" y="100" width="96" height="18"/><rect x="272" y="144" width="96" height="18"/><rect x="272" y="188" width="96" height="18"/><rect x="272" y="232" width="96" height="18"/><rect x="272" y="276" width="96" height="18"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="315" cy="65" r="6"/><circle cx="307" cy="109" r="6"/><circle cx="301" cy="197" r="6"/><circle cx="312" cy="241" r="6"/><circle cx="330" cy="285" r="6"/>
+      <circle cx="235" cy="153" r="5"/>
+      <g style="opacity: var(--labels, 1)">
+        <text x="235" y="134" font-size="17" font-weight="600" text-anchor="middle">18</text>
+        <text x="320" y="38" font-size="15" text-anchor="middle">Reference range</text>
+        <text x="40" y="330" font-size="15">24 results, 1 outside its range</text>
+      </g>
+    </g>
+    <circle cx="235" cy="153" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  </symbol>
+
+  <symbol id="g-homework" viewBox="0 0 480 360">
+    <g fill="currentColor" font-size="15" style="opacity: var(--labels, 1)"><text x="40" y="24">Fractions, Thursday</text><text x="440" y="24" text-anchor="end">8 questions</text></g>
+    <line x1="40" y1="34" x2="440" y2="34" stroke="currentColor" stroke-opacity=".5"/>
+    <g fill="currentColor" stroke="currentColor" stroke-width="1.6" font-size="20">
+<text stroke="none" x="52" y="62" text-anchor="middle">1</text><line x1="40" y1="70" x2="64" y2="70"/><text stroke="none" x="52" y="92" text-anchor="middle">2</text><text stroke="none" x="84" y="80" text-anchor="middle">+</text><text stroke="none" x="116" y="62" text-anchor="middle">1</text><line x1="104" y1="70" x2="128" y2="70"/><text stroke="none" x="116" y="92" text-anchor="middle">3</text><text stroke="none" x="148" y="80" text-anchor="middle">=</text><text stroke="none" x="180" y="62" text-anchor="middle">5</text><line x1="168" y1="70" x2="192" y2="70"/><text stroke="none" x="180" y="92" text-anchor="middle">6</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M206 72 l7 8 l15 -19"/>
+<text stroke="none" x="52" y="138" text-anchor="middle">2</text><line x1="40" y1="146" x2="64" y2="146"/><text stroke="none" x="52" y="168" text-anchor="middle">3</text><text stroke="none" x="84" y="156" text-anchor="middle">+</text><text stroke="none" x="116" y="138" text-anchor="middle">1</text><line x1="104" y1="146" x2="128" y2="146"/><text stroke="none" x="116" y="168" text-anchor="middle">6</text><text stroke="none" x="148" y="156" text-anchor="middle">=</text><text stroke="none" x="180" y="138" text-anchor="middle">5</text><line x1="168" y1="146" x2="192" y2="146"/><text stroke="none" x="180" y="168" text-anchor="middle">6</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M206 148 l7 8 l15 -19"/>
+<text stroke="none" x="52" y="214" text-anchor="middle">2</text><line x1="40" y1="222" x2="64" y2="222"/><text stroke="none" x="52" y="244" text-anchor="middle">3</text><text stroke="none" x="84" y="232" text-anchor="middle">+</text><text stroke="none" x="116" y="214" text-anchor="middle">1</text><line x1="104" y1="222" x2="128" y2="222"/><text stroke="none" x="116" y="244" text-anchor="middle">4</text><text stroke="none" x="148" y="232" text-anchor="middle">=</text><text stroke="none" x="180" y="214" text-anchor="middle">3</text><line x1="168" y1="222" x2="192" y2="222"/><text stroke="none" x="180" y="244" text-anchor="middle">7</text><path fill="none" stroke="#c8231b" stroke-width="3" stroke-linecap="round" d="M206 214 l17 19 M223 214 l-17 19"/>
+<text stroke="none" x="52" y="290" text-anchor="middle">1</text><line x1="40" y1="298" x2="64" y2="298"/><text stroke="none" x="52" y="320" text-anchor="middle">5</text><text stroke="none" x="84" y="308" text-anchor="middle">+</text><text stroke="none" x="116" y="290" text-anchor="middle">2</text><line x1="104" y1="298" x2="128" y2="298"/><text stroke="none" x="116" y="320" text-anchor="middle">5</text><text stroke="none" x="148" y="308" text-anchor="middle">=</text><text stroke="none" x="180" y="290" text-anchor="middle">3</text><line x1="168" y1="298" x2="192" y2="298"/><text stroke="none" x="180" y="320" text-anchor="middle">5</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M206 300 l7 8 l15 -19"/>
+<text stroke="none" x="280" y="62" text-anchor="middle">3</text><line x1="268" y1="70" x2="292" y2="70"/><text stroke="none" x="280" y="92" text-anchor="middle">4</text><text stroke="none" x="312" y="80" text-anchor="middle">−</text><text stroke="none" x="344" y="62" text-anchor="middle">1</text><line x1="332" y1="70" x2="356" y2="70"/><text stroke="none" x="344" y="92" text-anchor="middle">2</text><text stroke="none" x="376" y="80" text-anchor="middle">=</text><text stroke="none" x="408" y="62" text-anchor="middle">1</text><line x1="396" y1="70" x2="420" y2="70"/><text stroke="none" x="408" y="92" text-anchor="middle">4</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M434 72 l7 8 l15 -19"/>
+<text stroke="none" x="280" y="138" text-anchor="middle">5</text><line x1="268" y1="146" x2="292" y2="146"/><text stroke="none" x="280" y="168" text-anchor="middle">6</text><text stroke="none" x="312" y="156" text-anchor="middle">−</text><text stroke="none" x="344" y="138" text-anchor="middle">1</text><line x1="332" y1="146" x2="356" y2="146"/><text stroke="none" x="344" y="168" text-anchor="middle">3</text><text stroke="none" x="376" y="156" text-anchor="middle">=</text><text stroke="none" x="408" y="138" text-anchor="middle">1</text><line x1="396" y1="146" x2="420" y2="146"/><text stroke="none" x="408" y="168" text-anchor="middle">2</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M434 148 l7 8 l15 -19"/>
+<text stroke="none" x="280" y="214" text-anchor="middle">1</text><line x1="268" y1="222" x2="292" y2="222"/><text stroke="none" x="280" y="244" text-anchor="middle">4</text><text stroke="none" x="312" y="232" text-anchor="middle">+</text><text stroke="none" x="344" y="214" text-anchor="middle">1</text><line x1="332" y1="222" x2="356" y2="222"/><text stroke="none" x="344" y="244" text-anchor="middle">8</text><text stroke="none" x="376" y="232" text-anchor="middle">=</text><text stroke="none" x="408" y="214" text-anchor="middle">3</text><line x1="396" y1="222" x2="420" y2="222"/><text stroke="none" x="408" y="244" text-anchor="middle">8</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M434 224 l7 8 l15 -19"/>
+<text stroke="none" x="280" y="290" text-anchor="middle">3</text><line x1="268" y1="298" x2="292" y2="298"/><text stroke="none" x="280" y="320" text-anchor="middle">5</text><text stroke="none" x="312" y="308" text-anchor="middle">+</text><text stroke="none" x="344" y="290" text-anchor="middle">1</text><line x1="332" y1="298" x2="356" y2="298"/><text stroke="none" x="344" y="320" text-anchor="middle">10</text><text stroke="none" x="376" y="308" text-anchor="middle">=</text><text stroke="none" x="408" y="290" text-anchor="middle">7</text><line x1="396" y1="298" x2="420" y2="298"/><text stroke="none" x="408" y="320" text-anchor="middle">10</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M434 300 l7 8 l15 -19"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="wrap top">
+  <a class="mark" href="/">Nudlers</a>
+  <nav aria-label="Site">
+    <a href="/money/">Money</a>
+    <a href="/assistant/" aria-current="page">Assistant</a>
+    <a href="https://github.com/enudler">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap intro" aria-labelledby="title">
+    <div class="intro-head">
+    <h1 id="title">Household errands, run by an assistant.</h1>
+    <p class="lede">Five MCP servers I built so Claude or Gemini can run an Israeli household's errands.</p>
+    </div>
+
+    <div class="board">
+    <ol class="index">
+      <li>
+        <a class="ix" href="#nudlers">
+          <span class="ix-plate" style="--spot: var(--tomato)"><svg aria-hidden="true"><use href="#g-nudlers"/></svg>
+          </span>
+          <span class="ix-name">Nudlers Money</span>
+          <span class="ix-what">Bank and card spending</span>
+        </a>
+      </li>
+      <li>
+        <a class="ix" href="#grocery">
+          <span class="ix-plate" style="--spot: var(--market)"><svg aria-hidden="true"><use href="#g-grocery"/></svg></span>
+          <span class="ix-name">Israeli Grocery</span>
+          <span class="ix-what">Supermarket prices and carts</span>
+        </a>
+      </li>
+      <li>
+        <a class="ix" href="#clalit">
+          <span class="ix-plate" style="--spot: var(--clinic)"><svg aria-hidden="true"><use href="#g-clalit"/></svg></span>
+          <span class="ix-name">Clalit</span>
+          <span class="ix-what">Lab results and appointments</span>
+        </a>
+      </li>
+      <li>
+        <a class="ix" href="#homework">
+          <span class="ix-plate" style="--spot: var(--school); --on: var(--ink)"><svg aria-hidden="true"><use href="#g-homework"/></svg></span>
+          <span class="ix-name">Homework</span>
+          <span class="ix-what">Kids' worksheets, graded</span>
+        </a>
+      </li>
+      <li>
+        <a class="ix" href="#yacht">
+          <span class="ix-plate" style="--spot: var(--sea)"><svg aria-hidden="true"><use href="#g-yacht"/></svg></span>
+          <span class="ix-name">YachTime</span>
+          <span class="ix-what">Sailing club bookings</span>
+        </a>
+      </li>
+    </ol>
+      <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+      <svg class="seal hero-seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">FIVE MCP SERVERS · MADE IN ISRAEL · 2026 · </textPath></text><path d="M75 56v38m-13-13 13 13 13-13" fill="none" stroke="#4c509c" stroke-width="2.4"/></svg>
+    </div>
+  </section>
+
+  <section class="wrap plates" aria-label="The five servers">
+
+    <article class="plate" id="nudlers" style="--spot: var(--tomato)">
+      <figure class="art">
+        <div class="field"><svg role="img" aria-label="Line chart: a subscription charged ₪19.90 a month for 14 months, then ₪23.90 from November."><use href="#g-nudlers"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; numbers are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">PRICE HIKE CAUGHT · PRICE HIKE CAUGHT · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">+₪4</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>Nudlers Money</h2>
+        <p class="what">Reads every Israeli bank and credit card account, so the assistant can answer questions about your money.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Did any of our subscriptions go up lately?</p></li>
+          <li class="call"><code>get_recurring_payments</code></li>
+          <li class="call"><code>search_transactions</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>One did. The music subscription went from ₪19.90 to ₪23.90 in November, after 14 months at the old price.</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#nudlers-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/nudlers">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>12</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/nudlers">enudler/nudlers</a></dd></div>
+          <div><dt>Kind</dt><dd><a href="/money/">Web app</a> with an MCP endpoint</dd></div>
+        </dl>
+        <details class="tools"><summary>All 12 tools</summary><p>list_accounts, get_all_transactions, search_transactions, get_monthly_summary, get_category_breakdown, get_category_expenses, get_all_categories, get_budgets, get_recurring_payments, get_balance_projection, get_sync_status, add_manual_expense</p></details>
+      </div>
+    </article>
+
+    <article class="plate" id="grocery" style="--spot: var(--market)">
+      <figure class="art">
+        <div class="field"><svg role="img" aria-label="Bar chart: the same basket with delivery costs ₪412 at Rami Levy, ₪431 at Hazi Hinam, ₪438 at Carrefour, ₪449 at Shufersal, ₪468 at Tiv Taam and ₪489 at Wolt Market."><use href="#g-grocery"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; numbers are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">CHEAPEST BASKET · CHEAPEST BASKET · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">₪412</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>Israeli Grocery</h2>
+        <p class="what">Compares prices across eight online supermarkets, delivery fee included, and fills a real cart. Paying stays with you.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Where is our weekly basket cheapest for delivery tomorrow?</p></li>
+          <li class="call"><code>grocery_staples_list</code></li>
+          <li class="call"><code>grocery_compare_basket</code></li>
+          <li class="call"><code>grocery_delivery_slots</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Rami Levy: ₪412 with delivery, ₪37 less than Shufersal. Slots tomorrow start at 16:00. Should I fill the cart?</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#grocery-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/il-grocery-mcp">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>24</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/il-grocery-mcp">enudler/il-grocery-mcp</a></dd></div>
+          <div><dt>Kind</dt><dd>MCP server</dd></div>
+        </dl>
+        <details class="tools"><summary>All 24 tools</summary><p>grocery_search, grocery_live_search, grocery_compare_basket, grocery_compare_cart, grocery_plan_shop, grocery_find_deals, grocery_find_cheaper_alternatives, grocery_staples_save, grocery_staples_list, grocery_staples_remove, grocery_staples_deals, grocery_my_orders, grocery_order_details, grocery_deals_for_last_order, grocery_get_cart, grocery_fill_cart, grocery_update_cart_item, grocery_remove_from_cart, grocery_clear_cart, grocery_delivery_slots, grocery_delivery_branches, grocery_sync_prices, grocery_sync_status, selfpoint_my_coupons</p></details>
+      </div>
+    </article>
+
+    <article class="plate" id="clalit" style="--spot: var(--clinic)">
+      <figure class="art">
+        <div class="field"><svg role="img" aria-label="Range chart of six blood test results; vitamin D at 18 sits below its reference range, the rest are inside."><use href="#g-clalit"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; numbers are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">OUT OF RANGE · OUT OF RANGE · OUT OF RANGE · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">1 / 24</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>Clalit</h2>
+        <p class="what">Reads Clalit lab results and records, and books doctor, dental and pharmacy visits for you and your children.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Anything out of range in my last blood test?</p></li>
+          <li class="call"><code>list_labs</code></li>
+          <li class="call"><code>get_lab_result</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>One result: vitamin D is 18 ng/mL, under the 30 to 100 range. The other 23 are in range. Want a family doctor slot this week?</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#clalit-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/clalit-mcp">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>22, or 29 with booking and pharmacy on</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/clalit-mcp">enudler/clalit-mcp</a></dd></div>
+          <div><dt>Kind</dt><dd>MCP server</dd></div>
+          <div><dt>Built on</dt><dd><a href="https://github.com/netanelavr/clalit-mcp">netanelavr/clalit-mcp</a></dd></div>
+        </dl>
+        <details class="tools"><summary>All 29 tools</summary><p>list_labs, get_lab_result, get_lab_document, list_prescriptions, get_prescription_issue_status, list_lab_orders, get_lab_order, list_documents, get_document, list_records, get_record_document, get_hospital_lab_result, list_family_members, list_appointments, list_specializations, search_doctors, find_appointment_slots, book_appointment, cancel_appointment, list_smile_services, search_smile_clinics, search_pharmacies, find_pharmacy_slots, book_pharmacy_visit, list_pharmacy_visits, cancel_pharmacy_visit, clalit_login, clalit_session_status, clalit_logout</p></details>
+      </div>
+    </article>
+
+    <article class="plate" id="homework" style="--spot: var(--school)">
+      <figure class="art">
+        <div class="field" style="--on: var(--ink)"><svg role="img" aria-label="A graded fractions worksheet: seven of eight answers correct; two thirds plus one quarter was answered three sevenths."><use href="#g-homework"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; numbers are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">GRADED · GRADED · GRADED · GRADED · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">7 / 8</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>Homework</h2>
+        <p class="what">Writes a worksheet for one kid from last week's mistakes. The kid answers on their own page, and the score goes to the parent.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Make Thursday's math practice: fractions, eight questions.</p></li>
+          <li class="call"><code>list_assignments</code></li>
+          <li class="call"><code>create_assignment</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Done, it's on their page. They missed common denominators last week, so three questions cover that.</p></li>
+          <li class="say you"><span class="who">You</span><p>How did they do?</p></li>
+          <li class="call"><code>get_assignment</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>7 of 8. They added 2/3 + 1/4 straight across and got 3/7.</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#homework-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/homework-mcp">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>8</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/homework-mcp">enudler/homework-mcp</a></dd></div>
+          <div><dt>Kind</dt><dd>Web app with an MCP endpoint</dd></div>
+        </dl>
+        <details class="tools"><summary>All 8 tools</summary><p>list_kids, create_assignment, list_assignments, get_assignment, delete_assignment, get_stats, set_school_login, reset_code</p></details>
+      </div>
+    </article>
+
+    <article class="plate" id="yacht" style="--spot: var(--sea)">
+      <figure class="art">
+        <div class="field"><svg role="img" aria-label="Week calendar of club boats: some slots taken, two open, and Saturday 08:00 to 12:00 booked."><use href="#g-yacht"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; numbers are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">BOAT BOOKED · BOAT BOOKED · BOAT BOOKED · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">08:00</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>YachTime</h2>
+        <p class="what">Finds open sailings on the YachTime club booking site, and books one after you confirm.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Is a boat free Saturday morning?</p></li>
+          <li class="call"><code>yachtime_list_availability</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Two slots: 08:00 to 12:00 and 09:00 to 13:00. Book the 08:00?</p></li>
+          <li class="say you"><span class="who">You</span><p>Yes.</p></li>
+          <li class="call"><code>yachtime_book_sailing</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Booked: Saturday, 08:00 to 12:00.</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#yacht-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/yachtime-mcp">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>9</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/yachtime-mcp">enudler/yachtime-mcp</a></dd></div>
+          <div><dt>Kind</dt><dd>MCP server</dd></div>
+        </dl>
+        <details class="tools"><summary>All 9 tools</summary><p>yachtime_list_availability, yachtime_list_services, yachtime_my_bookings, yachtime_book_sailing, yachtime_cancel_booking, yachtime_request_login_code, yachtime_verify_login_code, yachtime_auth_status, yachtime_logout</p></details>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap connect" id="connect" aria-labelledby="connect-title">
+    <div class="connect-head">
+      <h2 id="connect-title">Plug one in</h2>
+      <div>
+        <p>There are two kinds here. Grocery, Clalit and YachTime are <strong>MCP servers</strong>: your AI app can start one on your computer, or you host it. Nudlers Money and Homework are <strong>web apps</strong>: you run the app first, and the MCP is one address inside it.</p>
+        <p>Any app that speaks MCP can connect: Claude Code, Claude Desktop, Claude on the web and phone, Cursor, Gemini CLI.</p>
+      </div>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr><th scope="col">Server</th><th scope="col">On your computer</th><th scope="col">On your server</th><th scope="col">Who signs in</th><th scope="col">What it can change</th><th scope="col">Code</th></tr>
+        </thead>
+        <tbody>
+          <tr style="--spot: var(--tomato)"><th scope="row"><a href="#nudlers-setup">Nudlers Money</a><span class="kind app">Web app + MCP</span></th><td data-label="On your computer" class="yes">Yes: run the app, then connect</td><td data-label="On your server" class="yes">Yes, behind Cloudflare Access</td><td data-label="Who signs in">You, to each bank, inside the app</td><td data-label="What it can change">Adds manual expenses</td><td data-label="Code"><a href="https://github.com/enudler/nudlers">enudler/nudlers</a></td></tr>
+          <tr style="--spot: var(--market)"><th scope="row"><a href="#grocery-setup">Israeli Grocery</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes</td><td data-label="Who signs in">Nobody for prices; your store account for carts</td><td data-label="What it can change">Fills and edits store carts, picks delivery slots; never pays</td><td data-label="Code"><a href="https://github.com/enudler/il-grocery-mcp">enudler/il-grocery-mcp</a></td></tr>
+          <tr style="--spot: var(--clinic)"><th scope="row"><a href="#clalit-setup">Clalit</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes, on a home internet line</td><td data-label="Who signs in">You: ID, CAPTCHA and SMS, on a sign-in page</td><td data-label="What it can change">Books and cancels visits, off until you switch it on</td><td data-label="Code"><a href="https://github.com/enudler/clalit-mcp">enudler/clalit-mcp</a></td></tr>
+          <tr style="--spot: var(--school)"><th scope="row"><a href="#homework-setup">Homework</a><span class="kind app">Web app + MCP</span></th><td data-label="On your computer" class="part">To try it; the kids' pages are down whenever it's off</td><td data-label="On your server" class="yes">Yes, always on for the kids</td><td data-label="Who signs in">Each kid, with a code on their own page</td><td data-label="What it can change">Writes and deletes worksheets, saves school logins</td><td data-label="Code"><a href="https://github.com/enudler/homework-mcp">enudler/homework-mcp</a></td></tr>
+          <tr style="--spot: var(--sea)"><th scope="row"><a href="#yacht-setup">YachTime</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes</td><td data-label="Who signs in">You, with your email and a code</td><td data-label="What it can change">Books and cancels sailings, off until you switch it on</td><td data-label="Code"><a href="https://github.com/enudler/yachtime-mcp">enudler/yachtime-mcp</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="setups">
+      <article class="setup" id="nudlers-setup" style="--spot: var(--tomato)">
+        <div class="setup-name">
+          <h3>Nudlers Money</h3>
+          <span class="kind app">Web app + MCP</span>
+          <p>A finance web app. The MCP lives inside it at <code>/api/mcp</code>, so the app has to be running.</p>
+          <a href="https://github.com/enudler/nudlers#mcp-for-claude--cursor--gemini">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>1. Run the app</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Docker</span><button class="copy" type="button">Copy</button></div><pre><code>mkdir nudlers &amp;&amp; cd nudlers
+u=https://raw.githubusercontent.com/enudler/nudlers/main
+curl -O $u/docker-compose.prod.yaml
+curl -s $u/.env_example | sed \
+  "s/=mypassword/=$(openssl rand -hex 16)/" &gt; .env
+docker compose -f docker-compose.prod.yaml up -d</code></pre></div>
+          <p>Then open <code>http://localhost:3000</code> and add your banks.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>2. Connect your AI app</figcaption>
+          <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add --transport http nudlers \
+  http://localhost:3000/api/mcp</code></pre></div>
+          <details class="more"><summary>Claude Desktop or Cursor</summary><div class="code"><div class="code-bar"><span>JSON config</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "nudlers": {
+      "command": "npx",
+      "args": ["-y", "supergateway@latest", "--streamableHttp",
+               "http://localhost:3000/api/mcp"]
+    }
+  }
+}</code></pre></div></details>
+          <p>The app has no login of its own. On a server, put it behind Cloudflare Access with Managed OAuth and set <code>CF_ACCESS_AUD</code> and <code>CF_ACCESS_TEAM_DOMAIN</code>. Then connect to <code>https://&lt;your host&gt;/api/mcp</code>, here or as a custom connector in Claude on the web or phone.</p>
+        </figure>
+      </article>
+
+      <article class="setup" id="grocery-setup" style="--spot: var(--market)">
+        <div class="setup-name">
+          <h3>Israeli Grocery</h3>
+          <span class="kind">MCP server</span>
+          <p>Needs Node 22.13 or newer on your computer.</p>
+          <a href="https://github.com/enudler/il-grocery-mcp#quick-start">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>On your computer</figcaption>
+          <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add il-grocery -- \
+  npx -y github:enudler/il-grocery-mcp</code></pre></div>
+          <details class="more"><summary>Claude Desktop or Cursor</summary><div class="code"><div class="code-bar"><span>JSON config</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "il-grocery": {
+      "command": "npx",
+      "args": ["-y", "github:enudler/il-grocery-mcp"]
+    }
+  }
+}</code></pre></div></details>
+          <p>Prices start empty: ask it to run <code>grocery_sync_prices</code> once. Carts need your Shufersal or Rami Levy browser cookies in its settings.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>On your server</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Docker</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/il-grocery-mcp
+cd il-grocery-mcp &amp;&amp; cp .env.example .env
+docker compose up -d --build
+claude mcp add --transport http il-grocery \
+  https://grocery.example.com/mcp</code></pre></div>
+          <p>Set <code>PUBLIC_URL</code> and <code>CLIENT_IP_HEADER</code> in <code>.env</code>. It listens on <code>127.0.0.1:3000</code>, so put your HTTPS proxy or tunnel on the same machine. Each person signs in once, as a guest for prices or with a store account for carts. In Claude on the web or phone, add the same URL as a custom connector.</p>
+        </figure>
+      </article>
+
+      <article class="setup" id="clalit-setup" style="--spot: var(--clinic)">
+        <div class="setup-name">
+          <h3>Clalit</h3>
+          <span class="kind">MCP server</span>
+          <p>Needs Node 22 or newer. Clalit blocks data-center addresses, so run it on a home internet line.</p>
+          <a href="https://github.com/enudler/clalit-mcp#install">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>On your computer</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Node 22+</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/clalit-mcp
+cd clalit-mcp &amp;&amp; npm install
+claude mcp add clalit -- "$PWD/node_modules/.bin/tsx" \
+  "$PWD/packages/cli/src/main.ts" mcp</code></pre></div>
+          <details class="more"><summary>Claude Desktop or Cursor</summary><div class="code"><div class="code-bar"><span>JSON config</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "clalit": {
+      "command": "/abs/path/to/node",
+      "args": ["/abs/clalit-mcp/node_modules/.bin/tsx",
+               "/abs/clalit-mcp/packages/cli/src/main.ts", "mcp"]
+    }
+  }
+}</code></pre></div></details>
+          <p>Ask it to sign you in: it opens a page on your computer for your ID, the CAPTCHA and the SMS code. To let it book, add <code>-e CLALIT_ALLOW_BOOKING=1</code> right after <code>clalit</code>; pharmacy visits also need <code>-e CLALIT_ALLOW_PHARMACY=1</code>.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>On your server</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Docker</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/clalit-mcp
+cd clalit-mcp &amp;&amp; cp .env.example .env
+docker compose up -d --build
+claude mcp add --transport http clalit \
+  http://clalit-mcp:3000/mcp \
+  --header "Authorization: Bearer &lt;CLALIT_MCP_TOKEN&gt;"</code></pre></div>
+          <p>Set <code>CLALIT_MCP_TOKEN</code> (<code>openssl rand -hex 32</code>) and <code>CLALIT_LOGIN_DOMAIN</code> in <code>.env</code>. It expects Traefik on a Docker network called <code>proxy-network</code>; keep its sign-in page behind your own access proxy. The address above works from an MCP gateway on the same network. There is no OAuth, so Claude on the web or phone can't connect to it directly.</p>
+        </figure>
+      </article>
+
+      <article class="setup" id="homework-setup" style="--spot: var(--school)">
+        <div class="setup-name">
+          <h3>Homework</h3>
+          <span class="kind app">Web app + MCP</span>
+          <p>A website with one page per kid. The MCP lives inside it at <code>/mcp</code>; it's how your AI app writes worksheets and reads scores.</p>
+          <a href="https://github.com/enudler/homework-mcp#run">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>1. Run the app</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Node 22.13+</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/homework-mcp
+cd homework-mcp &amp;&amp; cp .env.example .env
+node --env-file=.env server.js</code></pre></div>
+          <p>Fill in <code>SECRET</code> and <code>MCP_TOKEN</code> (<code>openssl rand -hex 32</code>), <code>KIDS</code> and <code>BASE_DOMAIN</code> first. To try it, set <code>BASE_DOMAIN=localhost</code> and open <code>http://&lt;kid&gt;.localhost:3000</code>. Kids need it up when they sit down to answer, so run it on an always-on server: <code>docker compose up -d --build</code> puts it behind your Traefik on the <code>proxy-network</code> Docker network, one HTTPS host name per kid, listed in <code>TRAEFIK_RULE</code>.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>2. Connect your AI app</figcaption>
+          <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add --transport http homework \
+  http://localhost:3000/mcp \
+  --header "Authorization: Bearer &lt;MCP_TOKEN&gt;"</code></pre></div>
+          <p>Use the token from <code>.env</code>. With Docker no port is published: connect from an MCP gateway on the same network at <code>http://homework:3000/mcp</code>, or publish port 3000 on your private network. <code>/mcp</code> never answers on the kids' public host names.</p>
+        </figure>
+      </article>
+
+      <article class="setup" id="yacht-setup" style="--spot: var(--sea)">
+        <div class="setup-name">
+          <h3>YachTime</h3>
+          <span class="kind">MCP server</span>
+          <p>For the club booking site at <code>yoman.co.il/YachTime</code>. Needs Node 22 or newer on your computer.</p>
+          <a href="https://github.com/enudler/yachtime-mcp#two-ways-to-run">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>On your computer</figcaption>
+          <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add yachtime -- \
+  npx -y github:enudler/yachtime-mcp</code></pre></div>
+          <details class="more"><summary>Claude Desktop or Cursor</summary><div class="code"><div class="code-bar"><span>JSON config</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "yachtime": {
+      "command": "npx",
+      "args": ["-y", "github:enudler/yachtime-mcp"],
+      "env": { "YACHTIME_ALLOW_BOOKING": "0" }
+    }
+  }
+}</code></pre></div></details>
+          <p>To let it book, add <code>-e YACHTIME_ALLOW_BOOKING=1</code> right after <code>yachtime</code>, or set it to <code>"1"</code> in the JSON.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>On your server</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Docker</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/yachtime-mcp
+cd yachtime-mcp &amp;&amp; cp .env.example .env
+docker compose up -d --build
+claude mcp add --transport http yachtime \
+  https://yachtime.example.com/mcp</code></pre></div>
+          <p>Set <code>PUBLIC_URL</code> in <code>.env</code>, <code>ALLOWED_EMAILS</code> to limit who can sign in, and <code>YACHTIME_ALLOW_BOOKING=1</code> to let it book. It listens on <code>127.0.0.1:3000</code>, so put your HTTPS proxy or tunnel on the same machine. In Claude on the web or phone, add the same URL as a custom connector.</p>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="wrap run" id="how" aria-labelledby="run-title">
+    <h2 id="run-title">How they run</h2>
+    <div class="run-body">
+      <p>All five run at home, each in its own container on one small server. A gateway in front merges them into a single MCP endpoint behind single sign-on, so an assistant connects once and sees every tool.</p>
+      <ul>
+        <li>Booking and cancelling in Clalit and YachTime stay off until switched on in that server's settings.</li>
+        <li>Even then, a booking is a preview first. It goes through only after you confirm in the chat.</li>
+        <li>Grocery stops at the cart. Paying happens on the store's own checkout page.</li>
+        <li>Where a site asks for a human, a human signs in. No CAPTCHA solving, no bot-check workarounds.</li>
+      </ul>
+      <p class="small">Every number and name in the plates above is an example; no real household data appears on this page. Set in Host Grotesk and Fragment Mono.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company or supermarket chain.</p>
+  <p>Code by <a href="https://github.com/enudler">enudler</a></p>
+</footer>
+
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+for (const button of document.querySelectorAll(".copy")) {
+  button.addEventListener("click", async () => {
+    const code = button.closest(".code").querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = "Selected";
+    }
+    setTimeout(() => (button.textContent = "Copy"), 1600);
+  });
+}
+
+for (const plate of document.querySelectorAll(".plate")) {
+  const lines = [...plate.querySelectorAll(".session li")];
+  let timers = [];
+  plate.querySelector(".replay").addEventListener("click", () => {
+    if (still.matches) return;
+    timers.forEach(clearTimeout);
+    lines.forEach((li) => li.classList.remove("shown"));
+    plate.classList.add("replaying");
+    timers = lines.map((li, i) => setTimeout(() => li.classList.add("shown"), 300 + i * 650));
+    timers.push(setTimeout(() => plate.classList.remove("replaying"), 300 + lines.length * 650 + 200));
+  });
+}
+</script>
+</body>
+</html>

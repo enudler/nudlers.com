@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudlers Money · Your money, at home with you</title>
+<meta name="description" content="Nudlers Money puts every Israeli bank and credit card account in one dashboard. It runs on your own computer or server, so nobody else sees your data.">
+<meta property="og:title" content="Nudlers Money · Your money, at home with you">
+<meta property="og:description" content="Every Israeli bank and card in one dashboard. Self-hosted, encrypted, open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nudlers.com/money/">
+<meta property="og:image" content="https://nudlers.com/money/assets/summary.png">
+<meta name="theme-color" content="#f8f7f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23dcddf3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2316181a' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("nudlers-lang"); } catch (_) {}
+  var lang = saved === "en" || saved === "he" ? saved : /^he\b/i.test(navigator.language || "") ? "he" : "en";
+  var root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === "he" ? "rtl" : "ltr";
+  root.dataset.lang = lang;
+})();
+</script>
+<link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Hebrew glyphs come from IBM Plex Sans Hebrew, under Host Grotesk's family name */
+@font-face { font-family: "Host Grotesk"; src: url("/assets/ibm-plex-sans-hebrew-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "Host Grotesk"; src: url("/assets/ibm-plex-sans-hebrew-500.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "Host Grotesk"; src: url("/assets/ibm-plex-sans-hebrew-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+
+html[data-lang="he"] .en, html[data-lang="en"] .he { display: none; }
+html[data-lang="he"] h1, html[data-lang="he"] h2 { letter-spacing: -.01em; }
+html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { line-height: 1.6; }
+[dir="rtl"] .gh svg { transform: scaleX(-1); }
+
+.lang { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.lang:hover { text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+
+.intro .actions { margin: 28px 0 0; }
+
+.mplate {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px clamp(32px, 4.5vw, 72px);
+  padding-block: clamp(56px, 8vw, 96px);
+}
+.mplate.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.mplate.flip .art { order: 2; }
+.mplate .art .seal { right: auto; left: auto; inset-inline-end: clamp(-56px, -4vw, -24px); }
+.mplate.flip .art .seal { inset-inline-end: auto; inset-inline-start: clamp(-56px, -4vw, -24px); }
+.shots { margin-top: clamp(40px, 7vh, 80px); }
+.sec, .mplate.flip { border-top: 1px solid var(--hair); }
+.cap h2 + p { margin: 14px 0 28px; font-size: 1.1875rem; line-height: 1.45; max-width: 40ch; color: var(--ink-2); }
+
+.pane { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 6%; --on: var(--stock); }
+.pane[hidden] { display: none; }
+.pane img { display: block; width: 100%; height: 100%; object-fit: contain; animation: reg-ink .9s cubic-bezier(.16, 1, .3, 1) backwards; }
+.pane:not([hidden]) { animation: reg-field .9s cubic-bezier(.16, 1, .3, 1) backwards; }
+
+.tabs { display: grid; border-top: 1px solid var(--hair); }
+.tabs button {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0 14px 19px;
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  position: relative;
+}
+[dir="rtl"] .tabs button { padding: 14px 19px 14px 0; }
+.tabs .t { font-size: 1.125rem; font-weight: 500; }
+.tabs .d { font-size: .9375rem; }
+.tabs button:hover .t { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); }
+.tabs button[aria-selected="true"]::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(14px + .55em); width: 7px; height: 7px; background: var(--spot); }
+.tabs button:focus-visible { outline-offset: -2px; }
+
+.chain { list-style: none; margin: 0; padding: 6% 10%; display: grid; place-content: center; height: 100%; color: var(--stock); }
+.seal text { direction: ltr; }
+.chain li { display: grid; gap: 4px; }
+.chain b { font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 500; letter-spacing: -.01em; }
+.chain li > span { font-size: .9375rem; }
+.chain i { display: flex; align-items: center; gap: 12px; height: clamp(34px, 5vw, 64px); margin-inline-start: 10px; padding-inline-start: 20px; border-inline-start: 1.5px solid currentColor; font: 400 .8125rem/1 "Host Grotesk", system-ui, sans-serif; position: relative; }
+.chain i::after { content: ""; position: absolute; bottom: -1px; inset-inline-start: -5.5px; border: 5px solid transparent; border-top: 7px solid currentColor; border-bottom: 0; }
+
+.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.notes li { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.notes h3 { margin: 0 0 4px; font-size: 1.125rem; font-weight: 500; }
+.notes p { margin: 0; color: var(--ink-2); }
+.notes a, .notes code { color: var(--ink); }
+.notes code { font-size: .8125rem; }
+.notes .banks { margin-top: 6px; font-size: .9375rem; }
+
+.sec {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 4.5vw, 72px);
+  padding-block: clamp(64px, 9vw, 112px);
+}
+.sec h2 { margin: 0; font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.02; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+.sec .sub { margin: 14px 0 0; max-width: 40ch; font-size: 1.1875rem; color: var(--ink-2); }
+.sec .credits { margin-top: 40px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 4.5vw, 72px); grid-column: 1 / -1; }
+.pair h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+.pair > div > p { margin: 14px 0 20px; color: var(--ink-2); font-size: 1.1875rem; max-width: 40ch; }
+
+.steps { display: grid; gap: 36px; }
+.steps .snip > p a { color: var(--ink); }
+.code { direction: ltr; text-align: left; }
+
+.faq { border-top: 1px solid var(--hair); }
+.faq details { border-bottom: 1px solid var(--hair); }
+.faq summary { display: flex; align-items: center; gap: 14px; padding: 18px 0; font-size: 1.125rem; font-weight: 500; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: ""; flex: none; width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(-45deg); transition: transform .2s; }
+[dir="rtl"] .faq summary::before { transform: rotate(135deg); }
+.faq details[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.faq details > p { margin: 0 0 16px; padding-inline-start: 20px; max-width: 64ch; color: var(--ink-2); }
+.faq details > p:last-child { padding-bottom: 8px; }
+.faq a { color: var(--ink); }
+
+@media (max-width: 900px) {
+  .mplate, .mplate.flip, .sec, .pair { grid-template-columns: minmax(0, 1fr); }
+  .mplate.flip .art { order: 0; }
+  .mplate { row-gap: 72px; }
+  .mplate .art .seal, .mplate.flip .art .seal { inset-inline-start: auto; inset-inline-end: -8px; }
+  .chain i { height: 30px; }
+}
+@media (max-width: 600px) {
+  .top nav { gap: 18px; }
+  .mplate .art .seal, .mplate.flip .art .seal { inset-inline-end: var(--gutter); }
+  .field:has(.chain) { aspect-ratio: auto; }
+  .chain { padding: 48px var(--gutter) 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane, .pane img { animation: none; }
+}
+</style>
+</head>
+<body style="--spot: var(--tomato)">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><path id="ring" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs>
+</svg>
+
+<header class="wrap top">
+  <a class="mark" href="/">Nudlers</a>
+  <nav aria-label="Site">
+    <a href="/money/" aria-current="page"><span class="he">כסף</span><span class="en">Money</span></a>
+    <a href="/assistant/"><span class="he">עוזר</span><span class="en">Assistant</span></a>
+    <a href="https://github.com/enudler">GitHub</a>
+    <button class="lang" type="button"><span class="he" lang="en">English</span><span class="en" lang="he">עברית</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap intro" aria-labelledby="title">
+    <div class="intro-head">
+      <h1 id="title"><span class="he">הכסף שלך, אצלך בבית.</span><span class="en">Your money, at home with you.</span></h1>
+      <div>
+        <p class="lede">
+          <span class="he">Nudlers Money מאחד את כל חשבונות הבנק וכרטיסי האשראי הישראליים שלך לדשבורד אחד. הוא רץ על המחשב או השרת שלך, ואף אחד אחר לא רואה את הנתונים.</span>
+          <span class="en">Nudlers Money puts every Israeli bank and credit card account in one dashboard. It runs on your own computer or server, so nobody else sees your data.</span>
+        </p>
+        <div class="actions">
+          <a class="go" href="#install"><span class="he">התקנה</span><span class="en">Install</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/nudlers"><span class="he">הקוד ב-GitHub</span><span class="en">Code on GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap mplate shots" id="preview" aria-labelledby="preview-title">
+    <div class="art">
+      <div class="field pane" role="tabpanel" id="shot-0" aria-labelledby="tab-0"><img src="assets/summary.png" width="1440" height="900" fetchpriority="high" alt="Monthly summary: total card spend and credit-card usage grouped by bank"></div>
+      <div class="field pane" role="tabpanel" id="shot-1" aria-labelledby="tab-1" hidden><img src="assets/transactions.png" width="1440" height="900" loading="lazy" alt="Transactions table with search and category filters"></div>
+      <div class="field pane" role="tabpanel" id="shot-2" aria-labelledby="tab-2" hidden><img src="assets/projection.png" width="1440" height="900" loading="lazy" alt="30-day balance projection chart"></div>
+      <div class="field pane" role="tabpanel" id="shot-3" aria-labelledby="tab-3" hidden><img src="assets/breakdown.png" width="1440" height="900" loading="lazy" alt="Spending grouped by merchant"></div>
+      <div class="field pane" role="tabpanel" id="shot-4" aria-labelledby="tab-4" hidden><img src="assets/recurring.png" width="1440" height="900" loading="lazy" alt="Recurring payments and instalments with progress bars"></div>
+      <div class="field pane" role="tabpanel" id="shot-5" aria-labelledby="tab-5" hidden><img src="assets/mobile-summary.png" width="390" height="844" loading="lazy" alt="Monthly summary on a phone"></div>
+      <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+      <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">BANKS · CARDS · ONE DASHBOARD · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">9</text></svg>
+    </div>
+    <div class="cap">
+      <h2 id="preview-title"><span class="he">איך זה נראה.</span><span class="en">How it looks.</span></h2>
+      <p><span class="he">דשבורד נקי, צבעים שקטים ועברית מימין לשמאל מהיום הראשון.</span><span class="en">A clean dashboard, calm colours, and proper right-to-left Hebrew from day one.</span></p>
+      <div class="tabs" role="tablist" aria-orientation="vertical">
+        <button role="tab" type="button" id="tab-0" aria-controls="shot-0" aria-selected="true"><span class="t"><span class="he">סיכום</span><span class="en">Summary</span></span><span class="d"><span class="he">סקירה חודשית עם שימוש בכרטיסים לפי בנק, סך ההוצאה ובריאות התקציב.</span><span class="en">The month at a glance: card usage by bank, total spend, budget health.</span></span></button>
+        <button role="tab" type="button" id="tab-1" aria-controls="shot-1" aria-selected="false" tabindex="-1"><span class="t"><span class="he">עסקאות</span><span class="en">Transactions</span></span><span class="d"><span class="he">כל עסקאות הבנק והאשראי, עם חיפוש, מיון וסינון לפי קטגוריה.</span><span class="en">Every bank and card transaction, with search, sort and category filters.</span></span></button>
+        <button role="tab" type="button" id="tab-2" aria-controls="shot-2" aria-selected="false" tabindex="-1"><span class="t"><span class="he">תחזית</span><span class="en">Forecast</span></span><span class="d"><span class="he">תחזית יתרה ל-30 יום קדימה, כולל חיובי אשראי וחיובים חוזרים.</span><span class="en">Your balance for the next 30 days, with pending card bills and recurring charges.</span></span></button>
+        <button role="tab" type="button" id="tab-3" aria-controls="shot-3" aria-selected="false" tabindex="-1"><span class="t"><span class="he">בתי עסק</span><span class="en">Merchants</span></span><span class="d"><span class="he">הוצאות לפי בית עסק, עם עריכת קטגוריה מהירה.</span><span class="en">Spending by merchant, with quick category edits.</span></span></button>
+        <button role="tab" type="button" id="tab-4" aria-controls="shot-4" aria-selected="false" tabindex="-1"><span class="t"><span class="he">חיובים חוזרים</span><span class="en">Recurring</span></span><span class="d"><span class="he">הוראות קבע, תשלומים ומנויים, עם סרגל התקדמות.</span><span class="en">Standing orders, instalments and subscriptions, with progress bars.</span></span></button>
+        <button role="tab" type="button" id="tab-5" aria-controls="shot-5" aria-selected="false" tabindex="-1"><span class="t"><span class="he">בטלפון</span><span class="en">On a phone</span></span><span class="d"><span class="he">עובד בטלפון, בטאבלט ובמחשב.</span><span class="en">Works on phones, tablets and desktops.</span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="features" aria-labelledby="features-title">
+    <div>
+      <h2 id="features-title"><span class="he">כל מה שצריך, כלום מיותר.</span><span class="en">Everything you need, nothing you don't.</span></h2>
+      <p class="sub"><span class="he">ניהול כספים אישי, מותאם לאיך שבנקאות עובדת בישראל.</span><span class="en">Personal finance built around how Israeli banking actually works.</span></p>
+    </div>
+    <ul class="notes">
+      <li>
+        <h3><span class="he">סריקה אוטומטית</span><span class="en">Automatic sync</span></h3>
+        <p><span class="he">מושך עסקאות מכל הבנקים הגדולים וחברות האשראי בישראל. מגדירים פעם אחת, והשאר קורה לבד.</span><span class="en">Pulls transactions from every major Israeli bank and card company. Set it up once and it runs on its own.</span></p>
+        <p class="banks" lang="en" dir="ltr">Hapoalim, Leumi, Discount, Mizrahi, Visa Cal, Max, Isracard, Amex, OneZero</p>
+      </li>
+      <li>
+        <h3><span class="he">קטגוריות לפי כללים</span><span class="en">Rule-based categories</span></h3>
+        <p><span class="he">מיון אוטומטי לפי כללים שאתה כותב. בלי ניחושים, בלי קטגוריות שמישהו אחר בחר בשבילך.</span><span class="en">Sorted by rules you write yourself. No guessing, no categories someone else picked for you.</span></p>
+      </li>
+      <li>
+        <h3><span class="he">תקציב חודשי</span><span class="en">Monthly budgets</span></h3>
+        <p><span class="he">תקציב לכל קטגוריה, לפי מחזור החיוב ולא לפי החודש הלועזי.</span><span class="en">A budget per category, cut by your billing cycle instead of the calendar month.</span></p>
+      </li>
+      <li>
+        <h3><span class="he">תובנות</span><span class="en">Insights</span></h3>
+        <p><span class="he">מסמן עליות מחיר במנויים, ניסיונות חינם שהפכו לחיוב קבוע וקפיצות בהוצאה לפי קטגוריה, לפני שהם מפתיעים אותך בסוף החודש.</span><span class="en">Flags subscription price hikes, free trials that quietly became charges, and category spikes, before they surprise you at month end.</span></p>
+      </li>
+      <li>
+        <h3><span class="he">סיכומים בוואטסאפ</span><span class="en">WhatsApp summaries</span></h3>
+        <p><span class="he">סיכום יומי ישר לטלפון, עם ההתראות בראש ההודעה. אפשר גם לקבל הודעה כשהשרת עלה מחדש והכספת מחכה לפתיחה.</span><span class="en">A daily summary on your phone, alerts first. Optionally, a message when the server restarts and the vault needs unlocking.</span></p>
+      </li>
+      <li>
+        <h3><span class="he">עוזר AI</span><span class="en">AI chat</span></h3>
+        <p><span class="he">שאל על ההוצאות שלך בשפה רגילה. עובד עם כל ספק תואם OpenAI: OpenRouter, Groq, Gemini או Ollama מקומי.</span><span class="en">Ask about your spending in plain language. Works with any OpenAI-compatible provider: OpenRouter, Groq, Gemini or a local Ollama.</span></p>
+      </li>
+      <li>
+        <h3><span class="he">חיבור ל-MCP</span><span class="en">MCP server</span></h3>
+        <p><span class="he">Claude וכלי AI אחרים קוראים את הנתונים שלך ישירות דרך Model Context Protocol, בלי צד שלישי באמצע. <a href="/assistant/#nudlers">ראו את זה בפעולה</a>.</span><span class="en">Claude and other AI apps read your data directly through the Model Context Protocol, with no middleman. <a href="/assistant/#nudlers">See it at work</a>.</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap mplate flip" id="security" aria-labelledby="security-title">
+    <div class="art">
+      <div class="field"><ol class="chain">
+        <li><b><span class="he">סיסמת הכספת</span><span class="en">Vault passphrase</span></b><span><span class="he">לא נשמרת בשום מקום</span><span class="en">Never stored</span></span><i>scrypt</i></li>
+        <li><b><span class="he">מפתח עיטוף</span><span class="en">Wrapping key</span></b><span><span class="he">נגזר מהסיסמה</span><span class="en">Derived from the passphrase</span></span><i>AES-256-GCM</i></li>
+        <li><b><span class="he">מפתח מאסטר</span><span class="en">Master key</span></b><span><span class="he">פתוח בזיכרון בלבד</span><span class="en">Open in memory only</span></span><i>AES-256-GCM</i></li>
+        <li><b><span class="he">פרטי ההתחברות לבנקים</span><span class="en">Your bank logins</span></b><span><span class="he">מוצפנים בבסיס הנתונים</span><span class="en">Encrypted in the database</span></span></li>
+      </ol></div>
+      <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+      <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">LAYERS OF ENCRYPTION · ZERO TELEMETRY · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">2</text></svg>
+    </div>
+    <div class="cap">
+      <h2 id="security-title"><span class="he">הסיסמאות שלך לא יוצאות מהמכונה.</span><span class="en">Your passwords never leave the machine.</span></h2>
+      <p><span class="he">שתי שכבות הצפנה בכספת מקומית שנפתחת רק עם הסיסמה שלך. גם אם בסיס הנתונים דולף, הפרטים נשארים חתומים. שכחת את הסיסמה? אף אחד לא יכול לשחזר אותה, גם לא אנחנו.</span><span class="en">Two layers of encryption, in a local vault that opens only with your passphrase. If the database leaks, your logins stay sealed. Forget the passphrase and nobody can recover it, including us.</span></p>
+      <ul class="notes">
+        <li>
+          <h3><span class="he">2FA מובנה</span><span class="en">Built-in 2FA</span></h3>
+          <p><span class="he">אימות דו-שלבי ל-OneZero ולקוד ה-OTP של בנק הפועלים, בלי תוספים חיצוניים.</span><span class="en">Two-factor sign-in for OneZero and Bank Hapoalim's OTP, with no third-party extension.</span></p>
+        </li>
+        <li>
+          <h3><span class="he">אפס טלמטריה</span><span class="en">Zero telemetry</span></h3>
+          <p><span class="he">בלי אנליטיקס, בלי לוגים שיוצאים החוצה. אם זה לא מופיע ב-DevTools, זה לא קורה.</span><span class="en">No analytics, no remote logs, no "anonymised usage data". If you don't see it in DevTools, it isn't happening.</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-label="Hebrew and hardware">
+    <div class="pair">
+      <div>
+        <h2><span class="he">עברית מלאה. RTL אמיתי.</span><span class="en">Real Hebrew. Real RTL.</span></h2>
+        <p><span class="he">נבנה מימין לשמאל מההתחלה, עד הפינות של הכרטיסים וכיוון החצים.</span><span class="en">Built right-to-left from the start, down to card corners and arrow direction.</span></p>
+        <ul class="notes">
+          <li><p><span class="he">כיוון המסמך עובר עם השפה</span><span class="en">The layout flips with the language</span></p></li>
+          <li><p><span class="he">סכומים מיושרים נכון בשני הכיוונים</span><span class="en">Amounts line up in both directions</span></p></li>
+          <li><p><span class="he">מעבר חי בין עברית לאנגלית, בלי רענון</span><span class="en">Switch between Hebrew and English live, no reload</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span class="he">רץ בכל מקום.</span><span class="en">Runs anywhere.</span></h2>
+        <p><span class="he">שני מצבי משאבים מובנים. הכסף שלך, החומרה שלך.</span><span class="en">Two built-in resource modes. Your money, your hardware.</span></p>
+        <ul class="notes">
+          <li><h3><code>RESOURCE_MODE=normal</code></h3><p><span class="he">שרתים רגילים, 2GB זיכרון ומעלה</span><span class="en">Regular servers with 2GB of memory or more</span></p></li>
+          <li><h3><code>RESOURCE_MODE=low</code></h3><p><span class="he">NAS, רספברי פיי וחומרה צנועה</span><span class="en">A NAS, a Raspberry Pi, modest hardware</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="install" aria-labelledby="install-title">
+    <div>
+      <h2 id="install-title"><span class="he">בלוק אחד, על המחשב שלך.</span><span class="en">One block, on your own machine.</span></h2>
+      <p class="sub"><span class="he">Docker עם Compose וקובץ env אחד. בסיס הנתונים כלול.</span><span class="en">Docker with Compose and one env file. The database comes with it.</span></p>
+      <dl class="credits">
+        <div><dt><span class="he">בנוי על</span><span class="en">Built on</span></dt><dd><a href="https://github.com/eshaham/israeli-bank-scrapers">israeli-bank-scrapers</a><span class="he">, ספריית הקוד הפתוח שמאפשרת את כל זה. אם זה עוזר לך, תן להם כוכב.</span><span class="en">, the open-source library that makes all of this possible. If it helps you, give them a star too.</span></dd></div>
+        <div><dt><span class="he">נבנה עם</span><span class="en">Made with</span></dt><dd dir="ltr">Next.js, PostgreSQL, Material UI, Puppeteer, Docker</dd></div>
+        <div><dt><span class="he">רישיון</span><span class="en">Licence</span></dt><dd><a href="https://github.com/enudler/nudlers/blob/main/LICENSE">MIT</a></dd></div>
+        <div><dt><span class="he">באגים</span><span class="en">Bugs</span></dt><dd><a href="https://github.com/enudler/nudlers/issues"><span class="he">דיווח ב-GitHub</span><span class="en">Report on GitHub</span></a></dd></div>
+      </dl>
+    </div>
+    <div class="steps">
+      <figure class="snip">
+        <figcaption><span class="he">1. הרצת האפליקציה</span><span class="en">1. Run the app</span></figcaption>
+        <div class="code"><div class="code-bar"><span><span class="he">טרמינל, Docker</span><span class="en">Terminal, Docker</span></span><button class="copy" type="button"><span class="he">העתקה</span><span class="en">Copy</span></button></div><pre><code>mkdir nudlers &amp;&amp; cd nudlers
+u=https://raw.githubusercontent.com/enudler/nudlers/main
+curl -O $u/docker-compose.prod.yaml
+curl -s $u/.env_example | sed \
+  "s/=mypassword/=$(openssl rand -hex 16)/" &gt; .env
+docker compose -f docker-compose.prod.yaml up -d</code></pre></div>
+        <p><span class="he">אחר כך פותחים את <code>http://localhost:3000</code>, בוחרים סיסמת כספת ומוסיפים את הבנקים.</span><span class="en">Then open <code>http://localhost:3000</code>, choose a vault passphrase and add your banks.</span></p>
+      </figure>
+      <figure class="snip">
+        <figcaption><span class="he">2. חיבור לעוזר ה-AI (רשות)</span><span class="en">2. Connect your AI app (optional)</span></figcaption>
+        <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button"><span class="he">העתקה</span><span class="en">Copy</span></button></div><pre><code>claude mcp add --transport http nudlers \
+  http://localhost:3000/api/mcp</code></pre></div>
+        <p><span class="he">Claude Desktop, Cursor ואחרים: <a href="/assistant/#nudlers-setup">בעמוד העוזר</a>.</span><span class="en">Claude Desktop, Cursor and the rest: <a href="/assistant/#nudlers-setup">on the Assistant page</a>.</span></p>
+      </figure>
+      <ul class="notes">
+        <li>
+          <h3><span class="he">על שרת</span><span class="en">On a server</span></h3>
+          <p><span class="he">לאפליקציה אין מסך התחברות משלה, ו-Docker מפרסם אותה רק על <code>127.0.0.1</code>. כדי להגיע אליה מבחוץ, שים אותה מאחורי Cloudflare Access והגדר <code>CF_ACCESS_AUD</code> ו-<code>CF_ACCESS_TEAM_DOMAIN</code>.</span><span class="en">The app has no login of its own, and Docker publishes it on <code>127.0.0.1</code> only. To reach it from outside, put it behind Cloudflare Access and set <code>CF_ACCESS_AUD</code> and <code>CF_ACCESS_TEAM_DOMAIN</code>.</span></p>
+        </li>
+        <li>
+          <h3><span class="he">מקוד המקור</span><span class="en">From source</span></h3>
+          <p><span class="he"><code>cd app &amp;&amp; npm install &amp;&amp; npm run dev</code> מריץ אותה על פורט 6969, מול PostgreSQL משלך ו-Node.js 22 ומעלה.</span><span class="en"><code>cd app &amp;&amp; npm install &amp;&amp; npm run dev</code> serves it on port 6969, against your own PostgreSQL, with Node.js 22 or newer.</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title"><span class="he">שאלות, ותשובות.</span><span class="en">Questions, answered.</span></h2>
+    <div class="faq">
+      <details>
+        <summary><span class="he">בשביל מה אני צריך את Nudlers Money?</span><span class="en">Why would I need Nudlers Money?</span></summary>
+        <p><span class="he">אם יש לך כמה חשבונות בנק או כמה כרטיסי אשראי במשפחה, הדברים מסתבכים מהר. אתה רוצה לתאם הוצאות, לקבוע תקציבים, ולהבין איך החשבון ייראה בעוד שבועיים, אחרי שכל החיובים יירדו.</span><span class="en">With more than one bank account or card in the household, things get hairy fast. You want to coordinate spending, set budgets, and know what your balance will look like in two weeks, once the pending charges land.</span></p>
+        <p><span class="he">Nudlers Money נותן לך תמונה אחת, גם כשהחשבונות והכרטיסים פזורים. דשבורד אחד, נראות מלאה.</span><span class="en">Nudlers Money gives you one view of all of it. One dashboard, full visibility.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">איך הנתונים מגיעים לאפליקציה?</span><span class="en">How does the data get in?</span></summary>
+        <p><span class="he">דרך ספריית הקוד הפתוח <a href="https://github.com/eshaham/israeli-bank-scrapers">israeli-bank-scrapers</a>. אתה נותן לאפליקציה את פרטי ההתחברות, והיא נכנסת לחשבונות בעצמה ומושכת את העסקאות. הכול רץ אצלך, בלי שרת צד שלישי.</span><span class="en">Through the open-source <a href="https://github.com/eshaham/israeli-bank-scrapers">israeli-bank-scrapers</a> library. You give the app your bank and card logins, and it signs in on your behalf to fetch transactions. It all runs on your machine, with no third-party server.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">הנתונים שלי בטוחים? מי רואה אותם?</span><span class="en">Is my data safe? Who can see it?</span></summary>
+        <p><span class="he">אף אחד. האפליקציה מותקנת אצלך: אין שרת ענן, אין אנליטיקס, ושום דבר לא יוצא החוצה. הנתונים שלך, על החומרה שלך.</span><span class="en">Nobody. The app is fully self-hosted: no cloud server, no analytics, nothing sent out. Your data, on your hardware.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">איך נשמרות הסיסמאות שלי לבנק?</span><span class="en">How are my bank logins stored?</span></summary>
+        <p><span class="he">מוצפנות בבסיס הנתונים ב-AES-256-GCM, בשתי שכבות: מפתח מאסטר אקראי מצפין את הסיסמאות, והמפתח עצמו מוצפן במפתח שנגזר מסיסמת הכספת. גם אם בסיס הנתונים נחשף, הסיסמאות נשארות מאובטחות, כי מפתח המאסטר לא נכתב לדיסק בצורה גלויה.</span><span class="en">Encrypted in the database with AES-256-GCM, in two layers: a random master key encrypts your logins, and that key is itself encrypted by a key derived from your vault passphrase. If the database leaks, the logins stay safe, because the master key is never written to disk in plain text.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">מה סיסמת הכספת מגנה עליו, והאם היא נשמרת?</span><span class="en">What does the vault passphrase protect, and is it stored?</span></summary>
+        <p><span class="he">הסיסמה <strong>אף פעם לא נשמרת</strong>. ממנה נגזר מפתח עיטוף (עם scrypt, פונקציית גזירה שדורשת הרבה זיכרון) שמצפין את מפתח המאסטר.</span><span class="en">The passphrase is <strong>never stored</strong>. It derives a wrapping key (with scrypt, a memory-hard function) that encrypts the master key.</span></p>
+        <p><span class="he">כשפותחים את הכספת, מפתח המאסטר נפתח לזיכרון השרת בלבד, ונמחק כשהשרת עולה מחדש. שכחת את הסיסמה? מפתח המאסטר, וכל מה שהוא מצפין, אובדים לצמיתות.</span><span class="en">When you unlock the vault, the master key is opened into server memory only, and cleared when the server restarts. Forget the passphrase, and the master key and everything it protects are gone for good.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">חייב מפתח AI?</span><span class="en">Do I need an AI API key?</span></summary>
+        <p><span class="he">לא. מפתח AI משמש רק לשני דברים: צ'אט על הנתונים שלך, והכנת הסיכום היומי בוואטסאפ.</span><span class="en">No. An AI key is used for two things only: chatting about your own data, and writing the daily WhatsApp summary.</span></p>
+        <p><span class="he">כל ספק תואם OpenAI עובד: OpenRouter (ברירת המחדל), OpenAI, Groq, Together, Google Gemini, או הרצה מקומית כמו LMStudio ו-Ollama. את הכתובת, המפתח והמודל קובעים ב-<strong>Settings → AI Provider</strong>.</span><span class="en">Any OpenAI-compatible provider works: OpenRouter (the default), OpenAI, Groq, Together, Google Gemini, or a local LMStudio or Ollama. Set the base URL, key and model in <strong>Settings → AI Provider</strong>.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">למה אני מקבל שגיאות סריקה מ-Isracard?</span><span class="en">Why am I getting Isracard sync errors?</span></summary>
+        <p><span class="he">ל-Isracard יש הגבלת קצב שמזהה גישה אוטומטית. את רשימת העסקאות אפשר להביא בבת אחת, אבל את הקטגוריה של כל עסקה צריך לבקש בנפרד, ובטווח תאריכים גדול אלה הרבה בקשות.</span><span class="en">Isracard rate-limits automated access. The transaction list comes in one go, but each transaction's category is a separate request, and over a wide date range that adds up.</span></p>
+        <p><span class="he"><strong>טיפ:</strong> כשהשגיאות מתחילות, צמצם את טווח התאריכים.</span><span class="en"><strong>Tip:</strong> when the errors start, narrow the date range.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">איך נשלחות הודעות הוואטסאפ?</span><span class="en">How are WhatsApp messages sent?</span></summary>
+        <p><span class="he">דרך החבילה <a href="https://github.com/pedroslopez/whatsapp-web.js">whatsapp-web.js</a>: דפדפן ללא ממשק מתחבר ל-WhatsApp Web עם ה-session שלך ושולח את ההודעות. סורקים QR פעם אחת, ומאז הסיכומים נשלחים לבד.</span><span class="en">Through the <a href="https://github.com/pedroslopez/whatsapp-web.js">whatsapp-web.js</a> package: a headless browser connects to WhatsApp Web with your session and sends the messages. Scan a QR code once, and the summaries go out on their own.</span></p>
+      </details>
+      <details>
+        <summary><span class="he">מי עומד מאחורי Nudlers Money?</span><span class="en">Who's behind Nudlers Money?</span></summary>
+        <p><span class="he">רק אני, <a href="https://www.linkedin.com/in/eli-nudler/">אלי נודלר</a>. בניתי את זה כדי לנהל את הכסף שלי בין כמה חשבונות וכרטיסים בישראל. הקוד פתוח וחופשי לשימוש.</span><span class="en">Just me, <a href="https://www.linkedin.com/in/eli-nudler/">Eli Nudler</a>. I built it to manage my own money across several Israeli accounts and cards. It's open source and free to use.</span></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><span class="he">פרויקטים לא רשמיים. אין קשר לכללית, ל-YachTime או לאף בנק, חברת אשראי או רשת סופרמרקטים.</span><span class="en">Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company or supermarket chain.</span></p>
+  <p><span class="he">קוד: </span><span class="en">Code by </span><a href="https://github.com/enudler">enudler</a></p>
+</footer>
+
+<script>
+const root = document.documentElement;
+const titles = { he: "Nudlers Money · הכסף שלך, אצלך בבית", en: "Nudlers Money · Your money, at home with you" };
+const setLang = (lang) => {
+  root.lang = lang;
+  root.dir = lang === "he" ? "rtl" : "ltr";
+  root.dataset.lang = lang;
+  document.title = titles[lang];
+};
+setLang(root.dataset.lang);
+document.querySelector(".lang").addEventListener("click", () => {
+  const lang = root.dataset.lang === "he" ? "en" : "he";
+  setLang(lang);
+  try { localStorage.setItem("nudlers-lang", lang); } catch (_) {}
+});
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panes = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+const select = (i) => {
+  tabs.forEach((t, j) => {
+    t.setAttribute("aria-selected", j === i);
+    t.tabIndex = j === i ? 0 : -1;
+    panes[j].hidden = j !== i;
+  });
+  tabs[i].focus({ preventScroll: true });
+};
+tabs.forEach((t, i) => t.addEventListener("click", () => select(i)));
+document.querySelector('[role="tablist"]').addEventListener("keydown", (e) => {
+  const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+  const forward = root.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+  const back = root.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+  if (e.key === "ArrowDown" || e.key === forward) { e.preventDefault(); select((i + 1) % tabs.length); }
+  if (e.key === "ArrowUp" || e.key === back) { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length); }
+});
+
+for (const button of document.querySelectorAll(".copy")) {
+  button.addEventListener("click", async () => {
+    const code = button.closest(".code").querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.innerHTML = '<span class="he">הועתק</span><span class="en">Copied</span>';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.innerHTML = '<span class="he">סומן</span><span class="en">Selected</span>';
+    }
+    setTimeout(() => (button.innerHTML = '<span class="he">העתקה</span><span class="en">Copy</span>'), 1600);
+  });
+}
+</script>
+</body>
+</html>

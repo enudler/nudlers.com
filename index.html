@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudlers · Household admin, handled at home</title>
+<meta name="description" content="Open-source tools for an Israeli household: the bank and credit cards, the weekly shop, Clalit, the kids' homework and the sailing club. They run at home, and an AI assistant can work them for you.">
+<meta property="og:title" content="Nudlers · Household admin, handled at home">
+<meta property="og:description" content="Open-source tools that take the admin out of running an Israeli home.">
+<meta property="og:url" content="https://nudlers.com/">
+<meta name="theme-color" content="#f8f7f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23dcddf3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2316181a' stroke-width='1.6'/%3E%3Cpath d='M16 4v24M4 16h24' stroke='%2316181a' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.plan { position: relative; margin-top: clamp(72px, 11vh, 120px); }
+.house {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(210px, auto) minmax(210px, auto) minmax(150px, auto);
+  grid-template-areas:
+    "study study study study study kitchen kitchen kitchen kitchen kitchen kitchen kitchen"
+    "study study study study study kids kids kids kids med med med"
+    "balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony";
+  gap: 6px;
+  padding: 6px 6px 0;
+  background: var(--ink);
+}
+.room {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(18px, 2vw, 28px);
+  background: var(--spot);
+  color: var(--on, var(--stock));
+  text-decoration: none;
+  transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+}
+.room::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M1 47V1M1 1a46 46 0 0 1 46 46' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M1 47V1M1 1a46 46 0 0 1 46 46' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .5;
+  transform: var(--swing, none);
+  pointer-events: none;
+}
+.room-label { font-size: .8125rem; }
+.room-name { font-size: clamp(1.375rem, 2.1vw, 1.875rem); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; }
+.room-line { max-width: 30ch; font-size: .9375rem; line-height: 1.4; }
+.room-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding-top: 16px; font-size: .9375rem; }
+.room-go svg { width: 15px; height: 15px; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.room:hover .room-go svg, .room:focus-visible .room-go svg { transform: translateX(4px); }
+.room:hover { background: color-mix(in srgb, var(--spot) 88%, var(--ink)); }
+.room:focus-visible { outline: 3px solid var(--ink); outline-offset: -9px; border-radius: 0; }
+.study { grid-area: study; }
+.kitchen { grid-area: kitchen; }
+.kids { grid-area: kids; }
+.kids::after, .med::after { top: 0; bottom: auto; --swing: scaleY(-1); }
+.med { grid-area: med; }
+.balcony {
+  grid-area: balcony;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 28px;
+  margin: 0 -6px;
+  border-top: 6px solid var(--ink);
+  outline: 0;
+  background: var(--spot);
+}
+.balcony::after { display: none; }
+.balcony::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='14'%3E%3Cpath d='M0 1h18M1 1v13' stroke='%23f8f7f9' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 18px 14px repeat-x;
+  opacity: .5;
+}
+.balcony .room-text { display: grid; gap: 6px; }
+.balcony .room-go { margin: 0 0 0 auto; padding: 0; }
+.plan-frame { position: relative; }
+.plan .seal {
+  position: absolute;
+  z-index: 2;
+  top: -64px;
+  right: clamp(-24px, -2vw, 8px);
+  width: 132px;
+  animation: press .5s cubic-bezier(.3, 1.5, .5, 1) .5s both;
+}
+.plan-note { margin: 22px 0 0; font-size: .8125rem; color: var(--ink-2); }
+.how { margin-top: clamp(96px, 13vh, 160px); }
+.how h3 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 500; }
+.how li p { margin: 0; color: var(--ink-2); }
+@media (max-width: 900px) {
+  .house {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-template-areas: "study study" "kitchen kitchen" "kids med" "balcony balcony";
+  }
+  .room { min-height: 168px; }
+  .plan .seal { width: 92px; top: -46px; right: -6px; }
+  .plan .seal .ring { display: none; }
+}
+@media (max-width: 600px) {
+  .plan-frame > .x { display: none; }
+  .kids, .med { min-height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .plan .seal { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="mark" href="/">Nudlers</a>
+  <nav aria-label="Site">
+    <a href="/money/">Money</a>
+    <a href="/assistant/">Assistant</a>
+    <a href="https://github.com/enudler">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap intro" aria-labelledby="home-title">
+    <div class="intro-head">
+      <h1 id="home-title">Household admin, handled at home.</h1>
+      <p class="lede">Open-source tools for an Israeli household. They run on your own computer or server, and your AI assistant can work them for you.</p>
+    </div>
+
+    <div class="plan">
+      <div class="plan-frame">
+      <nav class="house" aria-label="The projects, room by room">
+        <a class="room study" href="/money/" style="--spot: var(--tomato)">
+          <span class="room-label">Study</span>
+          <span class="room-name">Nudlers Money</span>
+          <span class="room-line">Every Israeli bank and credit card account in one dashboard, on your own server.</span>
+          <span class="room-go">See the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
+        <a class="room kitchen" href="/assistant/#grocery" style="--spot: var(--market)">
+          <span class="room-label">Kitchen</span>
+          <span class="room-name">Israeli Grocery</span>
+          <span class="room-line">Finds the cheapest basket across eight supermarkets, delivery included, and fills the cart.</span>
+          <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
+        <a class="room kids" href="/assistant/#homework" style="--spot: var(--school); --on: var(--ink)">
+          <span class="room-label">Kids' room</span>
+          <span class="room-name">Homework</span>
+          <span class="room-line">Worksheets written from last week's mistakes, graded for you.</span>
+          <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
+        <a class="room med" href="/assistant/#clalit" style="--spot: var(--clinic)">
+          <span class="room-label">Medicine cabinet</span>
+          <span class="room-name">Clalit</span>
+          <span class="room-line">Lab results, records and appointments, for you and the kids.</span>
+          <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
+        <a class="room balcony" href="/assistant/#yacht" style="--spot: var(--sea)">
+          <span class="room-text">
+            <span class="room-label">Balcony, facing the sea</span>
+            <span class="room-name">YachTime</span>
+            <span class="room-line">Open sailings at the club, booked once you say yes.</span>
+          </span>
+          <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
+      </nav>
+      <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+      </div>
+      <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="ring" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">ONE HOUSEHOLD · OPEN SOURCE · 2026 · </textPath></text><path d="M58 92V72l17-14 17 14v20H58Zm12 0V80h10v12" fill="none" stroke="#4c509c" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <p class="plan-note">Plan of a household. Each room is one open-source project.</p>
+    </div>
+  </section>
+
+  <section class="wrap run how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="run-body">
+      <ul>
+        <li><h3>It runs at home.</h3><p>On your computer or a small server you own. Bank logins, lab results and the shopping list stay there.</p></li>
+        <li><h3>Your assistant does the errands.</h3><p>Five <a href="/assistant/">MCP servers</a> let Claude or Gemini read your spending, fill a cart, find a doctor's slot or write tomorrow's worksheet.</p></li>
+        <li><h3>Nothing happens behind your back.</h3><p>Bookings show a preview and wait for your yes. Carts stop before payment. Anything risky ships switched off.</p></li>
+        <li><h3>It's all open source.</h3><p>MIT-licensed <a href="https://github.com/enudler">code on GitHub</a>. Read it, run it, change it.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company or supermarket chain.</p>
+  <p>Code by <a href="https://github.com/enudler">enudler</a></p>
+</footer>
+
+</body>
+</html>
