@@ -53,8 +53,8 @@ code { font-family: "Fragment Mono", ui-monospace, monospace; font-variant-ligat
 .top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  padding-block: 26px;
+  align-items: center;
+  padding-block: 22px;
   font-size: .9375rem;
 }
 .top nav { display: flex; gap: 32px; }
@@ -403,4 +403,50 @@ footer p { margin: 0; }
 }
 
 .top nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--ink); }
-.mark { font-weight: 500; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+.mark svg { width: 30px; height: 30px; }
+
+.around p { margin: 0 0 28px; max-width: 40ch; font-size: 1.1875rem; line-height: 1.5; color: var(--ink-2); }
+.mini {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(112px, auto) minmax(112px, auto) auto;
+  grid-template-areas:
+    "study study study study study kitchen kitchen kitchen kitchen kitchen kitchen kitchen"
+    "study study study study study kids kids kids kids med med med"
+    "balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony";
+  gap: 4px;
+  padding: 4px;
+  background: var(--ink);
+}
+.mini a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 14px 16px;
+  background: var(--spot);
+  color: var(--on, var(--stock));
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+}
+.mini a:hover { background: color-mix(in srgb, var(--spot) 88%, var(--ink)); }
+.mini a:focus-visible { outline: 3px solid var(--ink); outline-offset: -7px; border-radius: 0; }
+.mini span { font-size: .8125rem; font-weight: 400; }
+.mini .study { grid-area: study; --spot: var(--tomato); }
+.mini .kitchen { grid-area: kitchen; --spot: var(--market); }
+.mini .kids { grid-area: kids; --spot: var(--school); --on: var(--ink); }
+.mini .med { grid-area: med; --spot: var(--clinic); }
+.mini .balcony { grid-area: balcony; --spot: var(--sea); flex-direction: row; align-items: baseline; gap: 10px; }
+.mini [aria-current]::before { content: "You are here"; position: absolute; top: 14px; inset-inline-start: 16px; padding: 3px 9px; background: var(--seal); color: var(--seal-ink); font-size: .75rem; }
+@media (max-width: 600px) {
+  .mini { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "study study" "kitchen kitchen" "kids med" "balcony balcony"; }
+  .mini a { min-height: 96px; }
+  .mini .study { min-height: 128px; }
+  .mini .balcony { min-height: 0; }
+}
+.around .actions { margin: 20px 0 0; }
+@media (max-width: 600px) { .top nav { gap: 18px; } }

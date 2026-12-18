@@ -11,12 +11,12 @@
 <meta property="og:url" content="https://nudlers.com/money/">
 <meta property="og:image" content="https://nudlers.com/money/assets/summary.png">
 <meta name="theme-color" content="#f8f7f9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23dcddf3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%2316181a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 70 70'%3E%3Ccircle cx='75' cy='75' r='35' fill='%23dcddf3'/%3E%3Cpath d='M58 92V72l17-14 17 14v20H58Zm12 0V80h10v12' fill='none' stroke='%234c509c' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 (function () {
   var saved = null;
   try { saved = localStorage.getItem("nudlers-lang"); } catch (_) {}
-  var lang = saved === "en" || saved === "he" ? saved : /^he\b/i.test(navigator.language || "") ? "he" : "en";
+  var lang = saved === "he" ? "he" : "en";
   var root = document.documentElement;
   root.lang = lang;
   root.dir = lang === "he" ? "rtl" : "ltr";
@@ -24,7 +24,7 @@
 })();
 </script>
 <link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 /* Hebrew glyphs come from IBM Plex Sans Hebrew, under Host Grotesk's family name */
 @font-face { font-family: "Host Grotesk"; src: url("/assets/ibm-plex-sans-hebrew-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
@@ -35,6 +35,7 @@ html[data-lang="he"] .en, html[data-lang="en"] .he { display: none; }
 html[data-lang="he"] h1, html[data-lang="he"] h2 { letter-spacing: -.01em; }
 html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { line-height: 1.6; }
 [dir="rtl"] .gh svg { transform: scaleX(-1); }
+html[data-lang="he"] .mini [aria-current]::before { content: "אתה כאן"; }
 
 .lang { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .lang:hover { text-decoration: underline; text-decoration-color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; }
@@ -134,7 +135,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
   .chain i { height: 30px; }
 }
 @media (max-width: 600px) {
-  .top nav { gap: 18px; }
+  .mark { gap: 0; font-size: 0; }
   .mplate .art .seal, .mplate.flip .art .seal { inset-inline-end: var(--gutter); }
   .field:has(.chain) { aspect-ratio: auto; }
   .chain { padding: 48px var(--gutter) 64px; }
@@ -151,7 +152,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
 </svg>
 
 <header class="wrap top">
-  <a class="mark" href="/">Nudlers</a>
+  <a class="mark" href="/"><svg viewBox="40 40 70 70" width="30" height="30" aria-hidden="true"><circle cx="75" cy="75" r="35" fill="#dcddf3"/><path d="M58 92V72l17-14 17 14v20H58Zm12 0V80h10v12" fill="none" stroke="#4c509c" stroke-width="4" stroke-linejoin="round"/></svg>Nudlers</a>
   <nav aria-label="Site">
     <a href="/money/" aria-current="page"><span class="he">כסף</span><span class="en">Money</span></a>
     <a href="/assistant/"><span class="he">עוזר</span><span class="en">Assistant</span></a>
@@ -189,7 +190,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
       <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">BANKS · CARDS · ONE DASHBOARD · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">9</text></svg>
     </div>
     <div class="cap">
-      <h2 id="preview-title"><span class="he">איך זה נראה.</span><span class="en">How it looks.</span></h2>
+      <h2 id="preview-title"><span class="he">איך זה נראה</span><span class="en">How it looks</span></h2>
       <p><span class="he">דשבורד נקי, צבעים שקטים ועברית מימין לשמאל מהיום הראשון.</span><span class="en">A clean dashboard, calm colours, and proper right-to-left Hebrew from day one.</span></p>
       <div class="tabs" role="tablist" aria-orientation="vertical">
         <button role="tab" type="button" id="tab-0" aria-controls="shot-0" aria-selected="true"><span class="t"><span class="he">סיכום</span><span class="en">Summary</span></span><span class="d"><span class="he">סקירה חודשית עם שימוש בכרטיסים לפי בנק, סך ההוצאה ובריאות התקציב.</span><span class="en">The month at a glance: card usage by bank, total spend, budget health.</span></span></button>
@@ -204,7 +205,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
 
   <section class="wrap sec" id="features" aria-labelledby="features-title">
     <div>
-      <h2 id="features-title"><span class="he">כל מה שצריך, כלום מיותר.</span><span class="en">Everything you need, nothing you don't.</span></h2>
+      <h2 id="features-title"><span class="he">כל מה שצריך, כלום מיותר</span><span class="en">Everything you need, nothing you don't</span></h2>
       <p class="sub"><span class="he">ניהול כספים אישי, מותאם לאיך שבנקאות עובדת בישראל.</span><span class="en">Personal finance built around how Israeli banking actually works.</span></p>
     </div>
     <ul class="notes">
@@ -252,7 +253,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
       <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">LAYERS OF ENCRYPTION · ZERO TELEMETRY · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">2</text></svg>
     </div>
     <div class="cap">
-      <h2 id="security-title"><span class="he">הסיסמאות שלך לא יוצאות מהמכונה.</span><span class="en">Your passwords never leave the machine.</span></h2>
+      <h2 id="security-title"><span class="he">הסיסמאות שלך לא יוצאות מהמכונה</span><span class="en">Your passwords never leave the machine</span></h2>
       <p><span class="he">שתי שכבות הצפנה בכספת מקומית שנפתחת רק עם הסיסמה שלך. גם אם בסיס הנתונים דולף, הפרטים נשארים חתומים. שכחת את הסיסמה? אף אחד לא יכול לשחזר אותה, גם לא אנחנו.</span><span class="en">Two layers of encryption, in a local vault that opens only with your passphrase. If the database leaks, your logins stay sealed. Forget the passphrase and nobody can recover it, including us.</span></p>
       <ul class="notes">
         <li>
@@ -270,7 +271,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
   <section class="wrap sec" aria-label="Hebrew and hardware">
     <div class="pair">
       <div>
-        <h2><span class="he">עברית מלאה. RTL אמיתי.</span><span class="en">Real Hebrew. Real RTL.</span></h2>
+        <h2><span class="he">עברית מלאה, RTL אמיתי</span><span class="en">Real Hebrew, real RTL</span></h2>
         <p><span class="he">נבנה מימין לשמאל מההתחלה, עד הפינות של הכרטיסים וכיוון החצים.</span><span class="en">Built right-to-left from the start, down to card corners and arrow direction.</span></p>
         <ul class="notes">
           <li><p><span class="he">כיוון המסמך עובר עם השפה</span><span class="en">The layout flips with the language</span></p></li>
@@ -279,7 +280,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
         </ul>
       </div>
       <div>
-        <h2><span class="he">רץ בכל מקום.</span><span class="en">Runs anywhere.</span></h2>
+        <h2><span class="he">רץ בכל מקום</span><span class="en">Runs anywhere</span></h2>
         <p><span class="he">שני מצבי משאבים מובנים. הכסף שלך, החומרה שלך.</span><span class="en">Two built-in resource modes. Your money, your hardware.</span></p>
         <ul class="notes">
           <li><h3><code>RESOURCE_MODE=normal</code></h3><p><span class="he">שרתים רגילים, 2GB זיכרון ומעלה</span><span class="en">Regular servers with 2GB of memory or more</span></p></li>
@@ -291,7 +292,7 @@ html[data-lang="he"] .lede, html[data-lang="he"] p, html[data-lang="he"] li { li
 
   <section class="wrap sec" id="install" aria-labelledby="install-title">
     <div>
-      <h2 id="install-title"><span class="he">בלוק אחד, על המחשב שלך.</span><span class="en">One block, on your own machine.</span></h2>
+      <h2 id="install-title"><span class="he">בלוק אחד, על המחשב שלך</span><span class="en">One block, on your own machine</span></h2>
       <p class="sub"><span class="he">Docker עם Compose וקובץ env אחד. בסיס הנתונים כלול.</span><span class="en">Docker with Compose and one env file. The database comes with it.</span></p>
       <dl class="credits">
         <div><dt><span class="he">בנוי על</span><span class="en">Built on</span></dt><dd><a href="https://github.com/eshaham/israeli-bank-scrapers">israeli-bank-scrapers</a><span class="he">, ספריית הקוד הפתוח שמאפשרת את כל זה. אם זה עוזר לך, תן להם כוכב.</span><span class="en">, the open-source library that makes all of this possible. If it helps you, give them a star too.</span></dd></div>
@@ -331,7 +332,7 @@ docker compose -f docker-compose.prod.yaml up -d</code></pre></div>
   </section>
 
   <section class="wrap sec" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title"><span class="he">שאלות, ותשובות.</span><span class="en">Questions, answered.</span></h2>
+    <h2 id="faq-title"><span class="he">שאלות, ותשובות</span><span class="en">Questions, answered</span></h2>
     <div class="faq">
       <details>
         <summary><span class="he">בשביל מה אני צריך את Nudlers Money?</span><span class="en">Why would I need Nudlers Money?</span></summary>
@@ -375,6 +376,22 @@ docker compose -f docker-compose.prod.yaml up -d</code></pre></div>
       </details>
     </div>
   </section>
+  <nav class="wrap run around" aria-labelledby="around-title">
+    <div>
+      <h2 id="around-title"><span class="he">מסביב לבית</span><span class="en">Around the house</span></h2>
+    </div>
+    <div>
+      <p><span class="he">אתה בחדר העבודה. בחדרים האחרים מחכים הסידורים שהעוזר שלך עושה בשבילך.</span><span class="en">You're in the study. The other rooms hold the errands your assistant runs for you.</span></p>
+      <div class="mini">
+        <a class="study" href="/money/" aria-current="page"><span><span class="he">חדר עבודה</span><span class="en">Study</span></span>Nudlers Money</a>
+        <a class="kitchen" href="/assistant/#grocery"><span><span class="he">מטבח</span><span class="en">Kitchen</span></span>Israeli Grocery</a>
+        <a class="kids" href="/assistant/#homework"><span><span class="he">חדר ילדים</span><span class="en">Kids' room</span></span>Homework</a>
+        <a class="med" href="/assistant/#clalit"><span><span class="he">ארון תרופות</span><span class="en">Medicine cabinet</span></span>Clalit</a>
+        <a class="balcony" href="/assistant/#yacht"><span><span class="he">מרפסת</span><span class="en">Balcony</span></span>YachTime</a>
+      </div>
+      <div class="actions"><a class="gh" href="/"><span class="he">כל הבית</span><span class="en">The whole house</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+    </div>
+  </nav>
 </main>
 
 <footer class="wrap">
