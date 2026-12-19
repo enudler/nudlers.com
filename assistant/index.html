@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nudlers Assistant · Five MCP servers for household errands</title>
-<meta name="description" content="Five MCP servers that let an AI assistant handle an Israeli household: the bank, the supermarket, Clalit, the kids' homework and the sailing club.">
-<meta property="og:title" content="Nudlers Assistant · Five MCP servers for household errands">
-<meta property="og:description" content="Five MCP servers for an Israeli household, each shown as one errand done.">
+<title>Nudlers Assistant · Six MCP servers for household errands</title>
+<meta name="description" content="Six MCP servers that let an AI assistant handle an Israeli household: the bank, the supermarket, Clalit, the cinema, the kids' homework and the sailing club.">
+<meta property="og:title" content="Nudlers Assistant · Six MCP servers for household errands">
+<meta property="og:description" content="Six MCP servers for an Israeli household, each shown as one errand done.">
 <meta property="og:url" content="https://nudlers.com/assistant/">
 <meta name="theme-color" content="#f8f7f9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 70 70'%3E%3Ccircle cx='75' cy='75' r='35' fill='%23dcddf3'/%3E%3Cpath d='M58 92V72l17-14 17 14v20H58Zm12 0V80h10v12' fill='none' stroke='%234c509c' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body>
 
@@ -142,6 +142,35 @@
 <text stroke="none" x="280" y="290" text-anchor="middle">3</text><line x1="268" y1="298" x2="292" y2="298"/><text stroke="none" x="280" y="320" text-anchor="middle">5</text><text stroke="none" x="312" y="308" text-anchor="middle">+</text><text stroke="none" x="344" y="290" text-anchor="middle">1</text><line x1="332" y1="298" x2="356" y2="298"/><text stroke="none" x="344" y="320" text-anchor="middle">10</text><text stroke="none" x="376" y="308" text-anchor="middle">=</text><text stroke="none" x="408" y="290" text-anchor="middle">7</text><line x1="396" y1="298" x2="420" y2="298"/><text stroke="none" x="408" y="320" text-anchor="middle">10</text><path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M434 300 l7 8 l15 -19"/>
     </g>
   </symbol>
+  <symbol id="g-movies" viewBox="0 0 480 360">
+    <g fill="currentColor" font-size="15" text-anchor="middle" style="opacity: var(--labels, 1)">
+      <text x="130" y="46">18</text><text x="184" y="46">19</text><text x="238" y="46">20</text><text x="292" y="46" font-weight="600">21</text><text x="346" y="46">22</text><text x="400" y="46">23</text>
+    </g>
+    <g fill="currentColor" font-size="15" text-anchor="end" style="opacity: var(--labels, 1)">
+      <text x="116" y="99">Yes Planet</text><text x="116" y="159">Rav Hen</text><text x="116" y="219">Cinema City</text><text x="116" y="279">Movieland</text>
+    </g>
+    <g stroke="currentColor" stroke-opacity=".3">
+      <line x1="130" y1="64" x2="456" y2="64"/><line x1="130" y1="124" x2="456" y2="124"/><line x1="130" y1="184" x2="456" y2="184"/><line x1="130" y1="244" x2="456" y2="244"/><line x1="130" y1="304" x2="456" y2="304"/>
+    </g>
+    <g fill="url(#hatch)">
+      <rect x="130" y="76" width="108" height="36"/>
+      <rect x="157" y="196" width="108" height="36"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4">
+      <rect x="211.75" y="136.75" width="106.5" height="34.5"/>
+      <rect x="346.75" y="136.75" width="106.5" height="34.5"/>
+      <rect x="292.75" y="196.75" width="106.5" height="34.5"/>
+      <rect x="184.75" y="256.75" width="106.5" height="34.5"/>
+      <rect x="328.75" y="256.75" width="106.5" height="34.5"/>
+    </g>
+    <rect x="292" y="76" width="108" height="36" fill="currentColor"/>
+    <g fill="currentColor" font-size="15" style="opacity: var(--labels, 1)">
+      <text x="456" y="344" text-anchor="end">Picked: Yes Planet, 21:00</text>
+      <text x="20" y="344">Started</text><rect x="78" y="333" width="16" height="11" fill="url(#hatch)"/>
+      <text x="112" y="344">Showing</text>
+      <rect x="176.75" y="333.75" width="16" height="10" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+    </g>
+  </symbol>
 </svg>
 
 <header class="wrap top">
@@ -157,7 +186,7 @@
   <section class="wrap intro" aria-labelledby="title">
     <div class="intro-head">
     <h1 id="title">Household errands, run by an assistant.</h1>
-    <p class="lede">Five MCP servers I built so Claude or Gemini can run an Israeli household's errands.</p>
+    <p class="lede">Six MCP servers I built so Claude or Gemini can run an Israeli household's errands.</p>
     </div>
 
     <div class="board">
@@ -198,13 +227,20 @@
           <span class="ix-what">Sailing club bookings</span>
         </a>
       </li>
+      <li>
+        <a class="ix" href="#movies">
+          <span class="ix-plate" style="--spot: var(--cinema)"><svg aria-hidden="true"><use href="#g-movies"/></svg></span>
+          <span class="ix-name">Israeli Movies</span>
+          <span class="ix-what">Showtimes and new dates</span>
+        </a>
+      </li>
     </ol>
       <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
-      <svg class="seal hero-seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">FIVE MCP SERVERS · MADE IN ISRAEL · 2026 · </textPath></text><path d="M75 56v38m-13-13 13 13 13-13" fill="none" stroke="#4c509c" stroke-width="2.4"/></svg>
+      <svg class="seal hero-seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">SIX MCP SERVERS · MADE IN ISRAEL · 2026 · </textPath></text><path d="M75 56v38m-13-13 13 13 13-13" fill="none" stroke="#4c509c" stroke-width="2.4"/></svg>
     </div>
   </section>
 
-  <section class="wrap plates" aria-label="The five servers">
+  <section class="wrap plates" aria-label="The six servers">
 
     <article class="plate" id="nudlers" style="--spot: var(--tomato)">
       <figure class="art">
@@ -362,13 +398,44 @@
         <details class="tools"><summary>All 9 tools</summary><p>yachtime_list_availability, yachtime_list_services, yachtime_my_bookings, yachtime_book_sailing, yachtime_cancel_booking, yachtime_request_login_code, yachtime_verify_login_code, yachtime_auth_status, yachtime_logout</p></details>
       </div>
     </article>
+    <article class="plate" id="movies" style="--spot: var(--cinema)">
+      <figure class="art">
+        <div class="field"><svg role="img" aria-label="Evening showtimes at four cinema chains from 18:00 to midnight: two already started, five still to come, and the 21:00 at Yes Planet picked."><use href="#g-movies"/></svg></div>
+        <span class="x tl"></span><span class="x tr"></span><span class="x bl"></span><span class="x br"></span>
+        <figcaption>Example session; times are illustrative.</figcaption>
+        <svg class="seal" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="74" fill="#dcddf3"/><circle cx="75" cy="75" r="42" fill="none" stroke="#4c509c" stroke-opacity=".5"/><text class="ring"><textPath href="#ring" textLength="350" lengthAdjust="spacing">FILM FOUND · FILM FOUND · FILM FOUND · </textPath></text><text class="mid" x="75" y="84" text-anchor="middle">21:00</text></svg>
+      </figure>
+      <div class="cap">
+        <h2>Israeli Movies</h2>
+        <p class="what">Finds showtimes at Yes Planet, Rav Hen, Cinema City and Movieland, hands you the link to pick seats, and checks when tickets for a new date open.</p>
+        <ol class="session">
+          <li class="say you"><span class="who">You</span><p>Where can we see the new Avengers in Haifa tonight, after nine?</p></li>
+          <li class="call"><code>find_showtimes</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Yes Planet Haifa at 21:00, with most seats still free, and Movieland Haifa at 21:20. Here is the link for the 21:00; you pick the seats and pay there.</p></li>
+          <li class="say you"><span class="who">You</span><p>Has Friday opened yet?</p></li>
+          <li class="call"><code>movie_dates</code></li>
+          <li class="say bot"><span class="who">Assistant</span><p>Not yet: tickets are on sale through Wednesday. Ask me again tomorrow, or set this check to run every morning.</p></li>
+        </ol>
+        <div class="actions">
+          <button class="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Replay this errand</button>
+          <a class="go" href="#movies-setup">Install<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="gh" href="https://github.com/enudler/il-movies-mcp">Code on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        <dl class="credits">
+          <div><dt>Tools</dt><dd>3</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/enudler/il-movies-mcp">enudler/il-movies-mcp</a></dd></div>
+          <div><dt>Kind</dt><dd>MCP server</dd></div>
+        </dl>
+        <details class="tools"><summary>All 3 tools</summary><p>find_showtimes, movie_dates, list_cinemas</p></details>
+      </div>
+    </article>
   </section>
 
   <section class="wrap connect" id="connect" aria-labelledby="connect-title">
     <div class="connect-head">
       <h2 id="connect-title">Plug one in</h2>
       <div>
-        <p>There are two kinds here. Grocery, Clalit and YachTime are <strong>MCP servers</strong>: your AI app can start one on your computer, or you host it. Nudlers Money and Homework are <strong>web apps</strong>: you run the app first, and the MCP is one address inside it.</p>
+        <p>There are two kinds here. Grocery, Clalit, YachTime and Movies are <strong>MCP servers</strong>: your AI app can start one on your computer, or you host it. Nudlers Money and Homework are <strong>web apps</strong>: you run the app first, and the MCP is one address inside it.</p>
         <p>Any app that speaks MCP can connect: Claude Code, Claude Desktop, Claude on the web and phone, Cursor, Gemini CLI.</p>
       </div>
     </div>
@@ -384,6 +451,7 @@
           <tr style="--spot: var(--clinic)"><th scope="row"><a href="#clalit-setup">Clalit</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes, on a home internet line</td><td data-label="Who signs in">You: ID, CAPTCHA and SMS, on a sign-in page</td><td data-label="What it can change">Books and cancels visits, off until you switch it on</td><td data-label="Code"><a href="https://github.com/enudler/clalit-mcp">enudler/clalit-mcp</a></td></tr>
           <tr style="--spot: var(--school)"><th scope="row"><a href="#homework-setup">Homework</a><span class="kind app">Web app + MCP</span></th><td data-label="On your computer" class="part">To try it; the kids' pages are down whenever it's off</td><td data-label="On your server" class="yes">Yes, always on for the kids</td><td data-label="Who signs in">Each kid, with a code on their own page</td><td data-label="What it can change">Writes and deletes worksheets, saves school logins</td><td data-label="Code"><a href="https://github.com/enudler/homework-mcp">enudler/homework-mcp</a></td></tr>
           <tr style="--spot: var(--sea)"><th scope="row"><a href="#yacht-setup">YachTime</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes</td><td data-label="Who signs in">You, with your email and a code</td><td data-label="What it can change">Books and cancels sailings, off until you switch it on</td><td data-label="Code"><a href="https://github.com/enudler/yachtime-mcp">enudler/yachtime-mcp</a></td></tr>
+          <tr style="--spot: var(--cinema)"><th scope="row"><a href="#movies-setup">Israeli Movies</a><span class="kind">MCP server</span></th><td data-label="On your computer" class="yes">Yes, started by your AI app</td><td data-label="On your server" class="yes">Yes</td><td data-label="Who signs in">Nobody; showtimes are public</td><td data-label="What it can change">Nothing; seats and payment are a link you open</td><td data-label="Code"><a href="https://github.com/enudler/il-movies-mcp">enudler/il-movies-mcp</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -547,17 +615,51 @@ claude mcp add --transport http yachtime \
         </figure>
       </article>
 
+      <article class="setup" id="movies-setup" style="--spot: var(--cinema)">
+        <div class="setup-name">
+          <h3>Israeli Movies</h3>
+          <span class="kind">MCP server</span>
+          <p>Showtimes at Yes Planet, Rav Hen, Cinema City and Movieland. No account anywhere. Needs Node 22 or newer on your computer.</p>
+          <a href="https://github.com/enudler/il-movies-mcp#install">Every client and setting</a>
+        </div>
+        <figure class="snip">
+          <figcaption>On your computer</figcaption>
+          <div class="code"><div class="code-bar"><span>Claude Code</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add il-movies -- \
+  npx -y github:enudler/il-movies-mcp</code></pre></div>
+          <details class="more"><summary>Claude Desktop or Cursor</summary><div class="code"><div class="code-bar"><span>JSON config</span><button class="copy" type="button">Copy</button></div><pre><code>{
+  "mcpServers": {
+    "il-movies": {
+      "command": "npx",
+      "args": ["-y", "github:enudler/il-movies-mcp"]
+    }
+  }
+}</code></pre></div></details>
+          <p>Nothing to switch on: it only reads showtimes. Booking is a link to the cinema's own page.</p>
+        </figure>
+        <figure class="snip">
+          <figcaption>On your server</figcaption>
+          <div class="code"><div class="code-bar"><span>Terminal, Docker</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/enudler/il-movies-mcp
+cd il-movies-mcp &amp;&amp; cp .env.example .env
+docker compose up -d --build
+claude mcp add --transport http il-movies \
+  https://movies.example.com/mcp \
+  --header "Authorization: Bearer YOUR_TOKEN"</code></pre></div>
+          <p>Set <code>MCP_AUTH_TOKEN</code> in <code>.env</code> (16 characters or more) and send the same value as the bearer token. It listens on <code>127.0.0.1:3000</code>, so put your HTTPS proxy or tunnel on the same machine. Host it to run the "has a new date opened" check on a schedule.</p>
+        </figure>
+      </article>
+
     </div>
   </section>
 
   <section class="wrap run" id="how" aria-labelledby="run-title">
     <h2 id="run-title">How they run</h2>
     <div class="run-body">
-      <p>All five run at home, each in its own container on one small server. A gateway in front merges them into a single MCP endpoint behind single sign-on, so an assistant connects once and sees every tool.</p>
+      <p>All six run at home, each in its own container on one small server. A gateway in front merges them into a single MCP endpoint behind single sign-on, so an assistant connects once and sees every tool.</p>
       <ul>
         <li>Booking and cancelling in Clalit and YachTime stay off until switched on in that server's settings.</li>
         <li>Even then, a booking is a preview first. It goes through only after you confirm in the chat.</li>
         <li>Grocery stops at the cart. Paying happens on the store's own checkout page.</li>
+        <li>Movies only reads showtimes. Seats and payment stay on the cinema's own page.</li>
         <li>Where a site asks for a human, a human signs in. No CAPTCHA solving, no bot-check workarounds.</li>
       </ul>
       <p class="small">Every number and name in the plates above is an example; no real household data appears on this page. Set in Host Grotesk and Fragment Mono.</p>
@@ -574,6 +676,7 @@ claude mcp add --transport http yachtime \
         <a class="kitchen" href="#grocery"><span>Kitchen</span>Israeli Grocery</a>
         <a class="kids" href="#homework"><span>Kids' room</span>Homework</a>
         <a class="med" href="#clalit"><span>Medicine cabinet</span>Clalit</a>
+        <a class="living" href="#movies"><span>Living room</span>Israeli Movies</a>
         <a class="balcony" href="#yacht"><span>Balcony</span>YachTime</a>
       </div>
       <div class="actions"><a class="gh" href="/">The whole house<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
@@ -582,7 +685,7 @@ claude mcp add --transport http yachtime \
 </main>
 
 <footer class="wrap">
-  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company or supermarket chain.</p>
+  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company, supermarket chain or cinema chain.</p>
   <p>Code by <a href="https://github.com/enudler">enudler</a></p>
 </footer>
 

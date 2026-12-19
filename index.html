@@ -11,16 +11,17 @@
 <meta name="theme-color" content="#f8f7f9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 40 70 70'%3E%3Ccircle cx='75' cy='75' r='35' fill='%23dcddf3'/%3E%3Cpath d='M58 92V72l17-14 17 14v20H58Zm12 0V80h10v12' fill='none' stroke='%234c509c' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="/assets/host-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 .plan { position: relative; margin-top: clamp(72px, 11vh, 120px); }
 .house {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(210px, auto) minmax(210px, auto) minmax(150px, auto);
+  grid-template-rows: minmax(210px, auto) minmax(210px, auto) minmax(150px, auto) minmax(150px, auto);
   grid-template-areas:
     "study study study study study kitchen kitchen kitchen kitchen kitchen kitchen kitchen"
     "study study study study study kids kids kids kids med med med"
+    "living living living living living living living living living living living living"
     "balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony";
   gap: 6px;
   padding: 6px 6px 0;
@@ -62,7 +63,10 @@
 .study { grid-area: study; }
 .kitchen { grid-area: kitchen; }
 .kids { grid-area: kids; }
-.kids::after, .med::after { top: 0; bottom: auto; --swing: scaleY(-1); }
+.kids::after, .med::after, .living::after { top: 0; bottom: auto; --swing: scaleY(-1); }
+.living { grid-area: living; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 6px 28px; }
+.living .room-text { display: grid; gap: 6px; }
+.living .room-go { margin: 0 0 0 auto; padding: 0; }
 .med { grid-area: med; }
 .balcony {
   grid-area: balcony;
@@ -103,7 +107,7 @@
   .house {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
-    grid-template-areas: "study study" "kitchen kitchen" "kids med" "balcony balcony";
+    grid-template-areas: "study study" "kitchen kitchen" "kids med" "living living" "balcony balcony";
   }
   .room { min-height: 168px; }
   .plan .seal { width: 92px; top: -46px; right: -6px; }
@@ -161,6 +165,14 @@
           <span class="room-line">Lab results, records and appointments, for you and the kids.</span>
           <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
         </a>
+        <a class="room living" href="/assistant/#movies" style="--spot: var(--cinema)">
+          <span class="room-text">
+            <span class="room-label">Living room</span>
+            <span class="room-name">Israeli Movies</span>
+            <span class="room-line">Tonight's showtimes at four cinema chains, and word when tickets for a new date open.</span>
+          </span>
+          <span class="room-go">See it work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </a>
         <a class="room balcony" href="/assistant/#yacht" style="--spot: var(--sea)">
           <span class="room-text">
             <span class="room-label">Balcony, facing the sea</span>
@@ -182,7 +194,7 @@
     <div class="run-body">
       <ul>
         <li><h3>It runs at home.</h3><p>On your computer or a small server you own. Bank logins, lab results and the shopping list stay there.</p></li>
-        <li><h3>Your assistant does the errands.</h3><p>Five <a href="/assistant/">MCP servers</a> let Claude or Gemini read your spending, fill a cart, find a doctor's slot or write tomorrow's worksheet.</p></li>
+        <li><h3>Your assistant does the errands.</h3><p>Six <a href="/assistant/">MCP servers</a> let Claude or Gemini read your spending, fill a cart, find a doctor's slot, write tomorrow's worksheet or find tonight's movie.</p></li>
         <li><h3>Nothing happens behind your back.</h3><p>Bookings show a preview and wait for your yes. Carts stop before payment. Anything risky ships switched off.</p></li>
         <li><h3>It's all open source.</h3><p>MIT-licensed <a href="https://github.com/enudler">code on GitHub</a>. Read it, run it, change it.</p></li>
       </ul>
@@ -191,7 +203,7 @@
 </main>
 
 <footer class="wrap">
-  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company or supermarket chain.</p>
+  <p>Unofficial projects. Not affiliated with Clalit, YachTime, or any bank, card company, supermarket chain or cinema chain.</p>
   <p>Code by <a href="https://github.com/enudler">enudler</a></p>
 </footer>
 

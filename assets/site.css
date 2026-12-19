@@ -20,6 +20,7 @@
   --sea: #1c5bcc;
   --clinic: #0b7c84;
   --school: #f2b90f;
+  --cinema: #8a2c7a;
   --gutter: clamp(20px, 3vw, 40px);
   --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%2316181a' stroke-width='1'%3E%3Ccircle cx='14' cy='14' r='6'/%3E%3Cpath d='M14 0v28M0 14h28'/%3E%3C/g%3E%3C/svg%3E");
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .09 0 0 0 0 .1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -92,8 +93,8 @@ h1 {
 .board { position: relative; container-type: inline-size; margin-top: clamp(88px, 12vh, 120px); }
 .index {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -410,10 +411,11 @@ footer p { margin: 0; }
 .mini {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: minmax(112px, auto) minmax(112px, auto) auto;
+  grid-template-rows: minmax(112px, auto) minmax(112px, auto) minmax(84px, auto) auto;
   grid-template-areas:
     "study study study study study kitchen kitchen kitchen kitchen kitchen kitchen kitchen"
     "study study study study study kids kids kids kids med med med"
+    "living living living living living living living living living living living living"
     "balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony balcony";
   gap: 4px;
   padding: 4px;
@@ -440,10 +442,11 @@ footer p { margin: 0; }
 .mini .kitchen { grid-area: kitchen; --spot: var(--market); }
 .mini .kids { grid-area: kids; --spot: var(--school); --on: var(--ink); }
 .mini .med { grid-area: med; --spot: var(--clinic); }
+.mini .living { grid-area: living; --spot: var(--cinema); }
 .mini .balcony { grid-area: balcony; --spot: var(--sea); flex-direction: row; align-items: baseline; gap: 10px; }
 .mini [aria-current]::before { content: "You are here"; position: absolute; top: 14px; inset-inline-start: 16px; padding: 3px 9px; background: var(--seal); color: var(--seal-ink); font-size: .75rem; }
 @media (max-width: 600px) {
-  .mini { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "study study" "kitchen kitchen" "kids med" "balcony balcony"; }
+  .mini { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "study study" "kitchen kitchen" "kids med" "living living" "balcony balcony"; }
   .mini a { min-height: 96px; }
   .mini .study { min-height: 128px; }
   .mini .balcony { min-height: 0; }
